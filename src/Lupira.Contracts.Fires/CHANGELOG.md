@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0
+- Targets .NET 11 only.
+
 ## 0.2.0
 - `CalendarKind.Holidays`: a computed, read-only holidays calendar.
 

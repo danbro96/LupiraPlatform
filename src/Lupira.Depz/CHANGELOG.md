@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.0
+- Targets .NET 11 only.
+
 ## 0.1.1
 - `/depz` no longer claims an endpoint name, so a host may name its own operations freely (e.g. `GetDependencies`).
 

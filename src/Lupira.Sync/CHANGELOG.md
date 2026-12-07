@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0
+- Targets .NET 11 only.
+
 ## 0.2.0
 - `SyncCursor.After` (optional): full-sync keyset position, formatted `{sequence}.{scope}.{after:N}`. Two-part and bare-sequence cursors parse as before.
 - `SyncFeedQuery`: `TryParse(since, limit)` (default 200, max 500, clamped), `InvalidSince` message, `IsReset(scope)`, `IsFullSync(scope)`.

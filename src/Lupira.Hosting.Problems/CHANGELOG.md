@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+- Targets .NET 11 only.
+- Requires `Lupira.Results` 2.0.0.
+
 ## 0.3.0
 - Requires `Lupira.Results` 1.2.0.
 - `Problems.ServiceUnavailable`: 503 ProblemDetails helper.
