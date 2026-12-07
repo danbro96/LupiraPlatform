@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0
+- Targets .NET 11 only: ASP.NET Core authentication 11.0.0, `Duende.AccessTokenManagement.OpenIdConnect` 4.3.0.
+
 ## 0.2.3
 - A successful sign-in deletes the `<CookieName>-retry` mark, so a stale callback in the same minute gets its fresh challenge again.
 

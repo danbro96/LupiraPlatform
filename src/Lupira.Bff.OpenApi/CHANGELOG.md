@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0
+- Targets .NET 11 only: `Microsoft.AspNetCore.OpenApi` 11.0.0 and `Microsoft.OpenApi` 3.11.1. Documents are OpenAPI 3.2.0.
+
 ## 0.3.1
 - `NamespaceCollisions`: a schema that references a namespaced schema is namespaced too; two schemas dedupe only when their text matches after `$ref` rewriting.
 

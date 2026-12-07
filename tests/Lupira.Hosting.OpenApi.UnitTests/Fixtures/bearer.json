@@ -1,5 +1,5 @@
 {
-  "openapi": "3.1.1",
+  "openapi": "3.2.0",
   "info": {
     "title": "Widget API",
     "description": "Widgets for tests.",
@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "http://localhost/"
+      "url": "http://localhost"
     }
   ],
   "paths": {
@@ -334,8 +334,7 @@
       "WidgetSort": {
         "enum": [
           "Newest",
-          "Oldest",
-          null
+          "Oldest"
         ]
       },
       "WidgetStatus": {

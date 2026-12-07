@@ -17,7 +17,7 @@ public abstract class McpResourceMetadataTests : IAsyncLifetime
     /// <summary>An authenticated REST route; its 401 must not advertise the MCP metadata.</summary>
     protected virtual string RestProbePath => "/me";
 
-    protected virtual HttpMethod McpProbeMethod => HttpMethod.Get;
+    protected virtual HttpMethod McpProbeMethod => HttpMethod.Post;
 
     /// <summary>Paths a Cloudflare-tunnelled request (<c>CF-Ray</c>) must get 404 on.</summary>
     protected virtual IReadOnlyList<string> TunnelledPaths => [MetadataPath, MetadataPath + "/mcp", "/mcp"];

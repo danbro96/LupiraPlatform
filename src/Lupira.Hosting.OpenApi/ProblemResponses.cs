@@ -9,8 +9,8 @@ internal static class ProblemResponses
 
     // Every error response carries the same shape, so a generated client types its error once instead of
     // falling back to `void`.
-    public static Dictionary<string, OpenApiMediaType> Content(OpenApiDocument? document) =>
-        new() { ["application/problem+json"] = new() { Schema = new OpenApiSchemaReference(SchemaId, document) } };
+    public static Dictionary<string, IOpenApiMediaType> Content(OpenApiDocument? document) =>
+        new() { ["application/problem+json"] = new OpenApiMediaType { Schema = new OpenApiSchemaReference(SchemaId, document) } };
 
     public static void Add(OpenApiOperation operation, OpenApiDocument? document, int status, string description)
     {

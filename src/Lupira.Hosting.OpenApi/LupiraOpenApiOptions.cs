@@ -21,9 +21,8 @@ public sealed class LupiraOpenApiOptions
     /// <summary>Adds a problem+json 401 to secured operations that don't declare one.</summary>
     public bool UnauthorizedResponse { get; set; } = true;
 
-    /// <summary>A nullable use of an enum makes the framework append null to the shared component schema,
-    /// although the property's own oneOf already carries the nullability. Generators read that null onto the
-    /// enum type itself, so non-nullable uses inherit it too.</summary>
+    /// <summary>Strips null members from enum schemas. ASP.NET Core 11 no longer emits them, so this changes nothing
+    /// there; it stays so existing configuration compiles.</summary>
     public bool DropNullEnumMembers { get; set; }
 
     /// <summary>A custom DateTimeOffset converter hides the CLR type from schema inference, which would

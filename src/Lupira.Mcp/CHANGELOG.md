@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0
+- Targets .NET 11 only: `ModelContextProtocol.AspNetCore` 2.4.1. `/mcp` is stateless by default and answers GET with 405.
+
 ## 0.2.0
 - Requires `Lupira.Results` 1.2.0.
 - `Require()`: `OpStatus.Unavailable` → `McpException` with the error (fallback "Temporarily unavailable.").

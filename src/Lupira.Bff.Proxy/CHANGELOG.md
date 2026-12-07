@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0
+- Targets .NET 11 only: `Duende.AccessTokenManagement.OpenIdConnect` 4.3.0.
+
 ## 0.2.1
 - Route fences stay out of the published OpenAPI document.
 

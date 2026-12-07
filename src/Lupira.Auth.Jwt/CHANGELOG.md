@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0
+- Targets .NET 11 only: `Microsoft.AspNetCore.Authentication.JwtBearer` 11.0.0.
+
 ## 0.2.0
 - Bearer `TokenValidationParameters.ClockSkew` is 30 s (not the framework's 5 min) for every `Validation` profile, so an expired token is rejected before it fails downstream token exchange.
 

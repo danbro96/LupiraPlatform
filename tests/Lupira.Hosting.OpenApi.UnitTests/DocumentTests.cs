@@ -156,16 +156,13 @@ public sealed class DocumentTests
     }
 
     [Fact]
-    public async Task DropNullEnumMembers_strips_null_from_shared_enum_schemas()
+    public async Task Shared_enum_schemas_carry_no_null_member_with_or_without_DropNullEnumMembers()
     {
         await using var off = await TestApp.StartAsync();
         await using var on = await TestApp.StartAsync(o => o.DropNullEnumMembers = true);
 
-        var offMembers = EnumMembers(await Parse(off));
-        var onMembers = EnumMembers(await Parse(on));
-
-        Assert.Contains(offMembers, m => m is null);
-        Assert.Equal(["Newest", "Oldest"], onMembers);
+        Assert.Equal(["Newest", "Oldest"], EnumMembers(await Parse(off)));
+        Assert.Equal(["Newest", "Oldest"], EnumMembers(await Parse(on)));
     }
 
     [Fact]
