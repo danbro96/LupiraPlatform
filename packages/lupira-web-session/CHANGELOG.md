@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Peer range admits `react-router` 8.
+
 ## 0.2.0
 
 - `cookieTransport`: an error response's `ApiError` carries the problem+json `type`, `title` and `traceId`.

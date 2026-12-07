@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-web-session",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "BFF cookie-session plumbing for the Lupira SPAs: session user, sign-in/out, route gate, cookie transport.",
   "license": "MIT",
   "type": "module",
@@ -22,7 +22,7 @@
     "@tanstack/react-query": "^5.103.2",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
-    "react-router": "^7.18.4"
+    "react-router": "^7.18.4 || ^8.0.0"
   },
   "repository": {
     "type": "git",
