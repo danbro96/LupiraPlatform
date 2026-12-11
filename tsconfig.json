@@ -3,6 +3,7 @@
   "references": [
     { "path": "packages/lupira-config-ts" },
     { "path": "packages/lupira-config-eslint" },
+    { "path": "packages/lupira-config-orval" },
     { "path": "packages/lupira-tokens-core" },
     { "path": "packages/lupira-expo-feedback" },
     { "path": "packages/lupira-expo-paper" },

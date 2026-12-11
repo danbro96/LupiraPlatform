@@ -1,0 +1,31 @@
+{
+  "name": "@danbro96/lupira-config-orval",
+  "version": "0.1.0",
+  "description": "orval presets for the Lupira generated API clients: query and fetch flavours, split query keys, resource-level mutation invalidation.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "peerDependencies": {
+    "orval": "^8.52.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danbro96/LupiraPlatform.git",
+    "directory": "packages/lupira-config-orval"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "extends": "@danbro96/lupira-config-ts/tsconfig.base.json",
+  "compilerOptions": { "types": ["node"] }
+}
