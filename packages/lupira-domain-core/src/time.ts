@@ -29,10 +29,14 @@ export function daysFrom(start: Date, count: number): Date[] {
   return Array.from({ length: count }, (_, i) => addDays(start, i));
 }
 
-/** Monday-first week start. */
-export function startOfWeek(d: Date): Date {
+function weekStart(d: Date): Date {
   const dow = (d.getDay() + 6) % 7;
   return addDays(startOfDay(d), -dow);
+}
+
+/** @deprecated Use startOfWeek from '@danbro96/lupira-domain-core/temporal'. */
+export function startOfWeek(d: Date): Date {
+  return weekStart(d);
 }
 
 export function startOfMonth(d: Date): Date {
@@ -43,10 +47,10 @@ export function addMonths(d: Date, n: number): Date {
   return new Date(d.getFullYear(), d.getMonth() + n, 1);
 }
 
-/** The full Monday-first weeks covering d's month (4–6 rows of 7 days). */
+/** @deprecated Use monthMatrix from '@danbro96/lupira-domain-core/temporal'. */
 export function monthMatrix(d: Date): Date[][] {
   const first = startOfMonth(d);
-  const gridStart = startOfWeek(first);
+  const gridStart = weekStart(first);
   const weeks: Date[][] = [];
   let cursor = gridStart;
   do {
@@ -124,11 +128,12 @@ export function fmtWhen(startIso: string, isAllDay: boolean): string {
   return fmtDateTime(new Date(startIso));
 }
 
-/** Inclusive local day bounds ('yyyy-MM-dd') as the half-open ISO instants the APIs filter on. */
+/** @deprecated Use dayBounds from '@danbro96/lupira-domain-core/temporal'. Inclusive local day bounds ('yyyy-MM-dd') as the half-open ISO instants the APIs filter on. */
 export function dayStartIso(day: string): string {
   return parseYmd(day).toISOString();
 }
 
+/** @deprecated Use dayBounds from '@danbro96/lupira-domain-core/temporal'. */
 export function dayEndIso(day: string): string {
   return addDays(parseYmd(day), 1).toISOString();
 }

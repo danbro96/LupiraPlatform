@@ -1,7 +1,7 @@
 {
   "name": "@danbro96/lupira-domain-core",
-  "version": "0.1.0",
-  "description": "Pure Lupira domain basics: local-time formatting, wording, text search.",
+  "version": "0.1.1",
+  "description": "Pure Lupira domain basics: local-time math on Temporal and Date, wording, text search.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,

@@ -28,4 +28,5 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      - run: TEMPORAL_POLYFILL=1 npx vitest run packages/lupira-domain-core
       - run: dotnet test LupiraPlatform.slnx -c Release --logger "trx;LogFileName=unit.trx"
