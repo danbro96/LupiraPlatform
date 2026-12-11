@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- `tsconfig.base.json`: `lib` adds `ESNext.Temporal`, so the global `Temporal` types resolve (the runtime comes from the app's polyfill).
+
 ## 0.1.0
 
 - `tsconfig.base.json`: strict bundler-mode, no-emit base for apps and source-only packages.

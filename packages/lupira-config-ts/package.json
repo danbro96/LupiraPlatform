@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-config-ts",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared tsconfig bases and vitest config for Lupira TypeScript packages and apps.",
   "license": "MIT",
   "type": "module",
