@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { ESLint, type Linter } from 'eslint';
 import { afterAll, describe, expect, it } from 'vitest';
-import { mobile, web, type ExtraLayer } from './index.ts';
+import { mobile, pure, web, type ExtraLayer } from './index.ts';
 
 const dirs: string[] = [];
 
@@ -92,6 +92,17 @@ describe('mobile()', () => {
       '@typescript-eslint/no-floating-promises',
       '@typescript-eslint/no-misused-promises',
     ]);
+  });
+});
+
+describe('deprecation', () => {
+  it('warns on a call to a @deprecated export, in app and pure presets', async () => {
+    const files = {
+      'src/old.ts': '/** @deprecated Use fresh. */\nexport function stale(): number {\n  return 1;\n}\n',
+      'src/use.ts': "import { stale } from './old';\nexport const n = stale();\n",
+    };
+    expect((await lint(mobile(), files))['src/use.ts']).toEqual(['@typescript-eslint/no-deprecated']);
+    expect((await lint(pure(), files))['src/use.ts']).toEqual(['@typescript-eslint/no-deprecated']);
   });
 });
 

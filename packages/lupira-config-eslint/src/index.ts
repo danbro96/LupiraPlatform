@@ -35,7 +35,7 @@ const plugins = (react: boolean): Linter.Config['plugins'] => ({
 
 const hookRules = (react: boolean): Linter.RulesRecord => (react ? reactHooks.configs['recommended-latest'].rules : {});
 
-const PROMISE_RULES: Linter.RulesRecord = {
+const TYPED_RULES: Linter.RulesRecord = {
   '@typescript-eslint/no-floating-promises': [
     'error',
     {
@@ -48,6 +48,7 @@ const PROMISE_RULES: Linter.RulesRecord = {
     },
   ],
   '@typescript-eslint/no-misused-promises': 'error',
+  '@typescript-eslint/no-deprecated': 'warn',
 };
 
 export interface TypedOptions {
@@ -91,7 +92,7 @@ export function pure({ element = 'package', allowModules = [], react = false, ts
         // checkAllOrigins widens the rule from local elements to npm imports as well.
         'boundaries/dependencies': ['error', { checkAllOrigins: true, default: 'disallow', policies }],
         ...hookRules(react),
-        ...PROMISE_RULES,
+        ...TYPED_RULES,
       },
     },
     {
@@ -155,7 +156,7 @@ export function web({ ignores = [], domain = false, tsconfigRootDir = process.cw
       rules: {
         'boundaries/dependencies': ['error', { default: 'disallow', policies, checkAllOrigins: true }],
         ...hookRules(true),
-        ...PROMISE_RULES,
+        ...TYPED_RULES,
       },
     },
   ];
@@ -240,7 +241,7 @@ export function mobile({ ignores = [], generated = 'src/data/api/generated', dom
       rules: {
         'boundaries/dependencies': ['error', { default: 'disallow', policies: policies(), checkAllOrigins: true }],
         ...hookRules(true),
-        ...PROMISE_RULES,
+        ...TYPED_RULES,
         'no-restricted-imports': ['error', { paths: [{ name: '@danbro96/lupira-expo-sqlite/node', message: 'node:sqlite is for tests; Metro cannot bundle it.' }] }],
       },
     },

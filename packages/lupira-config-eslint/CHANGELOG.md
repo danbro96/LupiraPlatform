@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- Every preset warns on `@typescript-eslint/no-deprecated`.
+
 ## 0.4.1
 
 - `mobile()` allows `@danbro96/lupira-expo-oidc/useOidcLogin` from `ui`.
