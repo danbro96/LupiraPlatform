@@ -9,10 +9,10 @@ export function isTransientStatus(status: number): boolean {
   return status === 0 || status === 429 || status >= 500;
 }
 
-/** Only reads are replayed in-request; writes are retried by the caller's outbox, never here. */
+/** Only reads (GET, HEAD and the safe QUERY) are replayed in-request; writes are retried by the caller's outbox, never here. */
 export function isRetriableRequest(method: string | undefined): boolean {
   const m = (method ?? 'GET').toUpperCase();
-  return m === 'GET' || m === 'HEAD';
+  return m === 'GET' || m === 'HEAD' || m === 'QUERY';
 }
 
 /** Honors a numeric Retry-After (seconds, capped); else exponential backoff with jitter. `attempt` is 0-based. */

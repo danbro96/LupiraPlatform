@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- `retryPolicy`: QUERY requests are replayed in-request like GET and HEAD.
+
 ## 0.3.0
 
 - **Breaking** `authPort`: `AuthPort` gains `onSignOut(cb)`.

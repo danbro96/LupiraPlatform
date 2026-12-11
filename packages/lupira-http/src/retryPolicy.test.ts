@@ -18,6 +18,7 @@ describe('isRetriableRequest', () => {
   it('replays reads', () => {
     expect(isRetriableRequest('GET')).toBe(true);
     expect(isRetriableRequest('head')).toBe(true);
+    expect(isRetriableRequest('query')).toBe(true);
     expect(isRetriableRequest(undefined)).toBe(true); // fetch defaults to GET
   });
 
