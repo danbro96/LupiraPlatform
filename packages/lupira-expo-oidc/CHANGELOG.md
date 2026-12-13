@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- `authStore`: `load()` persists the account it adopts from an install that predates `lastSub`, so a sign-out and relaunch no longer announce the same account as a change.
+
 ## 0.5.0
 
 - `authStore`: `deriveFromTokens(tokens | null)` option returns `extend` state read from the session's tokens (`null` without a session); applied on `load()`, on sign-in, on every refresh and on sign-out.

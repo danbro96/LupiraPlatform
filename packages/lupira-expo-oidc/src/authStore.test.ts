@@ -544,6 +544,31 @@ describe('onAccountChange', () => {
     expect(onAccountChange).not.toHaveBeenCalled();
   });
 
+  it('keeps an adopted account across sign-out and relaunch', async () => {
+    store.set('lupira.test.userSub', 'a@test');
+    store.set('lupira.test.token', 'tok-1');
+    const first = make();
+    await first.getState().load();
+    expect(store.get('lupira.test.lastSub')).toBe('a@test');
+    await first.getState().clearSession();
+
+    const onAccountChange = vi.fn();
+    const useAuth = make({ onAccountChange });
+    await useAuth.getState().load();
+    await useAuth.getState().setSession({ accessToken: tokenFor('a@test'), refreshToken: 'rt-2' });
+    expect(onAccountChange).not.toHaveBeenCalled();
+  });
+
+  it('load still opens when persisting the adopted account fails', async () => {
+    store.set('lupira.test.userSub', 'a@test');
+    store.set('lupira.test.token', 'tok-1');
+    failWrites.on = true;
+    const useAuth = make();
+    await useAuth.getState().load();
+    expect(useAuth.getState().loaded).toBe(true);
+    expect(store.has('lupira.test.lastSub')).toBe(false);
+  });
+
   it('a throw aborts the sign-in and announces the change again next time', async () => {
     const onAccountChange = vi.fn().mockRejectedValueOnce(new Error('disk full'));
     const useAuth = make({ onAccountChange });

@@ -137,6 +137,9 @@ export function createAuthStore<X extends object = object>(options: AuthStoreOpt
       ]);
       // An install signed in before lastSub existed adopts its account instead of announcing a change.
       lastSub = storedLastSub ?? userSub;
+      if (!storedLastSub && userSub) {
+        await SecureStore.setItemAsync(keys.lastSub, userSub).catch((e: unknown) => log('auth:persist-error', message(e)));
+      }
       idToken = storedIdToken || undefined;
       applySession({
         ...derive(session.token ? { accessToken: session.token, idToken } : null),
