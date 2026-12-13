@@ -9,9 +9,13 @@ import { fold, recompute } from './recompute.ts';
 import type { Serial } from './serial.ts';
 import type { OpBase } from './types.ts';
 
+/** `failed`: the drain broke off outside a single replay; it has already reached `status` and `onFailure`. */
+export type DrainOutcome = 'done' | 'failed';
+
 export interface Pusher {
-  drain(kernel: Kernel): Promise<void>;
-  /** Fire-and-forget drain; a rejection outside a single replay lands in `status` and `onFailure`. */
+  /** Never rejects; callers sharing a running drain share its outcome, so a failure is reported once. */
+  drain(kernel: Kernel): Promise<DrainOutcome>;
+  /** Fire-and-forget drain. */
   kick(kernel: Kernel): void;
   /** Lifts the pause a 401 put on draining. */
   resume(): void;
@@ -21,7 +25,7 @@ export interface Pusher {
  *  last check is not stranded until the next trigger. Each drain ends by arming one timer for the next held or
  *  backed-off op, so delayed ops replay on time without an outside trigger. */
 export function createPusher(exchange: Serial): Pusher {
-  let running: Promise<void> | null = null;
+  let running: Promise<DrainOutcome> | null = null;
   let rerun = false;
   let paused = false;
   let wake: ReturnType<typeof setTimeout> | null = null;
@@ -53,29 +57,33 @@ export function createPusher(exchange: Serial): Pusher {
     }
   }
 
-  function drain(kernel: Kernel): Promise<void> {
-    if (paused) return running ?? Promise.resolve();
+  function drain(kernel: Kernel): Promise<DrainOutcome> {
+    if (paused) return running ?? Promise.resolve('done');
     if (running) {
       rerun = true;
       return running;
     }
     running = runDrain(kernel)
+      .then(
+        (): DrainOutcome => 'done',
+        (e: unknown): DrainOutcome => {
+          reportDrainFailure(kernel, e);
+          return 'failed';
+        },
+      )
       .finally(() => {
         running = null;
       })
-      .then(() => {
-        if (!rerun) return;
+      .then((outcome) => {
+        if (!rerun) return outcome;
         rerun = false;
-        return drain(kernel);
+        return outcome === 'failed' ? outcome : drain(kernel);
       });
     return running;
   }
 
   function kick(kernel: Kernel): void {
-    drain(kernel).catch((e: unknown) => {
-      kernel.status.set({ lastError: e instanceof Error ? e.message : String(e) });
-      kernel.onFailure?.({ phase: 'push', decision: classifyReplayError(e), error: e });
-    });
+    drain(kernel).catch(() => undefined);
   }
 
   return {
@@ -85,6 +93,12 @@ export function createPusher(exchange: Serial): Pusher {
       paused = false;
     },
   };
+}
+
+function reportDrainFailure(kernel: Kernel, e: unknown): void {
+  const decision = classifyReplayError(e);
+  kernel.status.set({ lastError: describeFailure(decision), serverReachable: decision.outcome !== 'retry' });
+  kernel.onFailure?.({ phase: 'push', decision, error: e });
 }
 
 async function replayOne(kernel: Kernel, row: OutboxRow): Promise<ReplayDecision | null> {

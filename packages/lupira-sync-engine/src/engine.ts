@@ -76,7 +76,7 @@ export function createSyncEngine(options: SyncEngineOptions): SyncEngine {
       step = 'beforePush';
       await options.hooks?.beforePush?.();
       step = 'push';
-      await pusher.drain(k);
+      if ((await pusher.drain(k)) === 'failed') return;
       status.set({ phase: 'pull' });
       step = 'pull';
       await pullAll(k, exchange);
@@ -98,7 +98,9 @@ export function createSyncEngine(options: SyncEngineOptions): SyncEngine {
         syncing = null;
       })),
 
-    push: async () => pusher.drain(await kernel()),
+    push: async () => {
+      await pusher.drain(await kernel());
+    },
 
     ready: async () => {
       await kernel();

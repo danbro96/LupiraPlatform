@@ -222,6 +222,32 @@ describe('status', () => {
     await engine.enqueue(create(1, 'a'));
 
     await vi.waitFor(() => expect(onFailure).toHaveBeenCalledExactlyOnceWith({ phase: 'push', decision: expect.objectContaining({ outcome: 'park' }), error }));
-    expect(engine.status.getSnapshot().lastError).toBe('disk I/O error');
+    expect(engine.status.getSnapshot().lastError).toBe('client error: Error: disk I/O error');
+  });
+
+  it('reports once when a sync joins a kicked drain that fails outside a replay', async () => {
+    const db = openNodeDb();
+    let broken = false;
+    const error = new Error('disk I/O error');
+    const h = createHarness({ ...db, first: (sql, params) => (broken ? Promise.reject(error) : db.first(sql, params)) });
+    const onFailure = vi.fn();
+    const engine = h.engine({ onFailure });
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    h.replay = async () => {
+      await gate;
+      broken = true;
+    };
+
+    await engine.enqueue(create(1, 'a'));
+    const syncing = engine.sync();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    release();
+    await syncing;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(onFailure).toHaveBeenCalledExactlyOnceWith({ phase: 'push', decision: expect.objectContaining({ outcome: 'park' }), error });
+    expect(engine.status.getSnapshot()).toMatchObject({ phase: 'idle', lastError: 'client error: Error: disk I/O error', lastSyncAt: null });
+    expect(h.feeds.note.calls).toEqual([]);
   });
 });

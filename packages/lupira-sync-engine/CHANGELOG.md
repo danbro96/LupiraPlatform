@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- A drain that fails outside a single replay reports once, however many callers share it: a `sync` that joins a failing drain started by `enqueue`, `discard`, `retry` or the backoff timer no longer reports it a second time, and skips the pull as before.
+- That failure sets `status.lastError` through `describeFailure` and `serverReachable` the way a failed sync does.
+- `push()` resolves on such a failure (it lands in `status` and `onFailure`); `Pusher.drain` resolves a `DrainOutcome` (`'done' | 'failed'`).
+
 ## 0.3.0
 
 - **Breaking** `types`: `SyncFailure.phase` is a `SyncStep`: `'open' | 'beforePush' | 'push' | 'pull' | 'afterPull'`. A failed sync reports the step that threw (the database open, a hook, the drain or the pull).
