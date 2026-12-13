@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addressMeta, addressTypeLabel, householdHomes, otherResidentsLine, parentsHomes, residentsByPlace, residentsLine } from './residents.ts';
 
-const today = new Date(2026, 8, 30);
+const today = Temporal.PlainDate.from('2026-09-30');
 
 describe('residentsByPlace', () => {
   const rows = [

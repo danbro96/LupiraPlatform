@@ -2,6 +2,8 @@
 // certainty. Structural mirror of LupiraContactApi's FuzzyDate (primitives only; domain stays
 // independent of the generated API models). Distinct from PartialDate (year-unknown birthdays).
 
+import { today as currentDay } from '@danbro96/lupira-domain-core/temporal';
+
 export interface FuzzyDate {
   year: number;
   month?: number | null;
@@ -50,7 +52,7 @@ export function fuzzyKey(d: FuzzyDate | null | undefined): string {
 }
 
 function daysInMonth(year: number, month: number): number {
-  return new Date(year, month, 0).getDate();
+  return Temporal.PlainYearMonth.from({ year, month }).daysInMonth;
 }
 
 export type ResidencyStatus = 'active' | 'former' | 'future';
@@ -59,19 +61,18 @@ export type ResidencyStatus = 'active' | 'former' | 'future';
 export function residencyStatus(
   movedIn: FuzzyDate | null | undefined,
   movedOut: FuzzyDate | null | undefined,
-  today: Date = new Date(),
+  today: Temporal.PlainDate = currentDay(),
 ): ResidencyStatus {
-  const t = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
-  if (movedIn && earliest(movedIn) > t) return 'future';
-  if (movedOut && latest(movedOut) < t) return 'former';
+  if (movedIn && Temporal.PlainDate.compare(earliest(movedIn), today) > 0) return 'future';
+  if (movedOut && Temporal.PlainDate.compare(latest(movedOut), today) < 0) return 'former';
   return 'active';
 }
 
-function earliest(d: FuzzyDate): number {
-  return new Date(d.year, (d.month ?? 1) - 1, d.day ?? 1).getTime();
+function earliest(d: FuzzyDate): Temporal.PlainDate {
+  return Temporal.PlainDate.from({ year: d.year, month: d.month ?? 1, day: d.day ?? 1 });
 }
 
-function latest(d: FuzzyDate): number {
-  const m = d.month ?? 12;
-  return new Date(d.year, m - 1, d.day ?? daysInMonth(d.year, m)).getTime();
+function latest(d: FuzzyDate): Temporal.PlainDate {
+  const month = d.month ?? 12;
+  return Temporal.PlainDate.from({ year: d.year, month, day: d.day ?? daysInMonth(d.year, month) });
 }

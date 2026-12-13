@@ -46,7 +46,7 @@ describe('parseFuzzyInput / fuzzyToInput', () => {
 });
 
 describe('residencyStatus', () => {
-  const today = new Date(2026, 7, 16); // 16 Aug 2026
+  const today = Temporal.PlainDate.from('2026-08-16');
 
   it('no dates = active', () => {
     expect(residencyStatus(null, null, today)).toBe('active');
@@ -63,6 +63,18 @@ describe('residencyStatus', () => {
     expect(residencyStatus({ year: 2027 }, null, today)).toBe('future');
     expect(residencyStatus({ year: 2026 }, null, today)).toBe('active');
     expect(residencyStatus({ year: 2026, month: 9 }, null, today)).toBe('future');
+  });
+
+  it('counts the boundary days as inside the period', () => {
+    expect(residencyStatus({ year: 2026, month: 8, day: 16 }, { year: 2026, month: 8, day: 16 }, today)).toBe('active');
+    expect(residencyStatus(null, { year: 2026, month: 8, day: 15 }, today)).toBe('former');
+    expect(residencyStatus({ year: 2026, month: 8, day: 17 }, null, today)).toBe('future');
+  });
+
+  it('a month-precision move-out lasts to the end of that month', () => {
+    const leapDay = Temporal.PlainDate.from('2028-02-29');
+    expect(residencyStatus(null, { year: 2028, month: 2 }, leapDay)).toBe('active');
+    expect(residencyStatus(null, { year: 2028, month: 2 }, leapDay.add({ days: 1 }))).toBe('former');
   });
 
   it('future move-in wins over past move-out ordering edge', () => {

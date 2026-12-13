@@ -2,6 +2,7 @@
 // future one is kept apart so callers can show it muted and rank it last. A vacation home is a residency too, but
 // nobody "lives" there.
 
+import { today as currentDay } from '@danbro96/lupira-domain-core/temporal';
 import { fmtFuzzyDate, fmtResidencyPeriod, residencyStatus, type FuzzyDate, type ResidencyStatus } from './fuzzyDate.ts';
 
 export interface ContactAddressRow {
@@ -30,11 +31,11 @@ export interface PlaceResidents {
   other: Resident[];
 }
 
-export function withResidency<T extends Pick<ContactAddressRow, 'movedIn' | 'movedOut'>>(row: T, today: Date = new Date()): T & { status: ResidencyStatus } {
+export function withResidency<T extends Pick<ContactAddressRow, 'movedIn' | 'movedOut'>>(row: T, today: Temporal.PlainDate = currentDay()): T & { status: ResidencyStatus } {
   return { ...row, status: residencyStatus(row.movedIn, row.movedOut, today) };
 }
 
-export function residentsByPlace(rows: readonly ContactAddressRow[], today: Date = new Date()): Map<string, PlaceResidents> {
+export function residentsByPlace(rows: readonly ContactAddressRow[], today: Temporal.PlainDate = currentDay()): Map<string, PlaceResidents> {
   const byPlace = new Map<string, PlaceResidents>();
   for (const row of rows) {
     const resident = withResidency(row, today);
@@ -98,7 +99,7 @@ export function parentsHomes(
   contactId: string,
   parents: readonly { contactId: string; displayName: string }[],
   residencies: readonly ContactAddressRow[],
-  today: Date = new Date(),
+  today: Temporal.PlainDate = currentDay(),
 ): ParentsHome[] {
   const current = residencies.filter((r) => r.addressType === 'Home' && withResidency(r, today).status === 'active');
   const ownHomes = new Set(current.filter((r) => r.contactId === contactId).map((r) => r.placeId));
@@ -132,7 +133,7 @@ export function householdHomes(
   contactId: string,
   relations: readonly { contactId: string; displayName: string; kind: string; ended?: boolean | null }[],
   residencies: readonly ContactAddressRow[],
-  today: Date = new Date(),
+  today: Temporal.PlainDate = currentDay(),
 ): HouseholdHome[] {
   const current = residencies.filter((r) => r.addressType === 'Home' && withResidency(r, today).status === 'active');
   const ownHomes = new Set(current.filter((r) => r.contactId === contactId).map((r) => r.placeId));
@@ -160,7 +161,7 @@ export function householdHomes(
 
 /** A contact's addresses, current first-class and past/future apart; addresses with no place are dropped. */
 export function splitAddresses<T extends { placeId?: string | null; movedIn?: FuzzyDate | null; movedOut?: FuzzyDate | null }>(
-  addresses: readonly T[], today: Date = new Date(),
+  addresses: readonly T[], today: Temporal.PlainDate = currentDay(),
 ): { current: (T & { status: ResidencyStatus })[]; other: (T & { status: ResidencyStatus })[] } {
   const all = addresses.filter((a) => a.placeId).map((a) => withResidency(a, today));
   return { current: all.filter((a) => a.status === 'active'), other: all.filter((a) => a.status !== 'active') };
