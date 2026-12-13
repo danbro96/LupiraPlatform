@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-domain-contacts",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Pure Lupira contact rules: names, residents, fuzzy dates.",
   "license": "MIT",
   "type": "module",
@@ -18,7 +18,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@danbro96/lupira-domain-core": "^0.1.1"
+    "@danbro96/lupira-domain-core": "^0.2.0"
   },
   "repository": {
     "type": "git",

@@ -1,6 +1,8 @@
 // Map math over plain {lat, lon} literals (primitives only; domain stays independent of the generated API models).
 // Longitude spans here assume the Nordics — no antimeridian handling.
 
+import { dayBounds, instantOfDate, today } from '@danbro96/lupira-domain-core/temporal';
+
 export interface GeoPoint {
   lat: number;
   lon: number;
@@ -105,11 +107,9 @@ export function durationMin(fromIso: string, toIso: string): number {
  * Start-of-yesterday must come from the calendar, not `midnight - 24h` — a DST transition makes the
  * day 23 or 25 hours long and the arithmetic lands in the wrong day.
  */
-export function trackWindowFrozen(toIso: string, now: Date = new Date()): boolean {
-  const startOfYesterday = new Date(now);
-  startOfYesterday.setHours(0, 0, 0, 0);
-  startOfYesterday.setDate(startOfYesterday.getDate() - 1);
-  return Date.parse(toIso) < startOfYesterday.getTime();
+export function trackWindowFrozen(toIso: string, now: Date = new Date(), zone?: string): boolean {
+  const { start } = dayBounds(today(zone, instantOfDate(now)).subtract({ days: 1 }), zone);
+  return Temporal.Instant.compare(Temporal.Instant.from(toIso), start) < 0;
 }
 
 /** Movement read caching: a window that ended before today never changes; one that includes today does. */

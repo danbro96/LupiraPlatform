@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Depends on `@danbro96/lupira-domain-core` ^0.2.0.
+
 ## 0.2.0
 
 - `eventPhotoWindow(item, now?)` returns null for an event that hasn't begun by `now` (default: the current time), so galleries offer no photos for future events.

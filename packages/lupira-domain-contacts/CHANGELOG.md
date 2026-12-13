@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Depends on `@danbro96/lupira-domain-core` ^0.2.0.
+
 ## 0.3.0
 
 - **Breaking** `fuzzyDate`: `residencyStatus(movedIn, movedOut, today?)` takes `today` as a `Temporal.PlainDate` (default: today in the device's zone) and compares calendar days on Temporal.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- `trackWindowFrozen(toIso, now?, zone?)` runs on Temporal and takes an optional `zone` (default: the device's zone).
+- Depends on `@danbro96/lupira-domain-core` ^0.2.0 and `@danbro96/lupira-domain-contacts` ^0.3.1.
+
 ## 0.3.1
 
 - Depends on `lupira-domain-contacts` ^0.3.0 and `lupira-domain-core` ^0.1.1; `pickPlaces` judges residencies on the day of `now` in the device's zone, as before.

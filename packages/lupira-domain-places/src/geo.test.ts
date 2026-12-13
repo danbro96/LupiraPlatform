@@ -97,16 +97,11 @@ describe('trackWindowFrozen', () => {
   });
 
   // `midnight - 24h` lands an hour off on the day after a DST shift; the boundary has to come from
-  // the calendar. Only meaningful under a DST timezone, which is why the assertion is on the
-  // calendar day rather than a fixed offset.
+  // the calendar. 2026-03-29 is 23 hours long in Stockholm, so yesterday starts at 23:00Z.
   it('takes start-of-yesterday from the calendar, not a fixed 24 hours', () => {
-    const dayAfterSpringForward = noon(2026, 2, 30);
-    const startOfYesterday = new Date(dayAfterSpringForward);
-    startOfYesterday.setHours(0, 0, 0, 0);
-    startOfYesterday.setDate(startOfYesterday.getDate() - 1);
-
-    expect(trackWindowFrozen(new Date(startOfYesterday.getTime() - 1).toISOString(), dayAfterSpringForward)).toBe(true);
-    expect(trackWindowFrozen(startOfYesterday.toISOString(), dayAfterSpringForward)).toBe(false);
+    const dayAfterSpringForward = new Date('2026-03-30T10:00:00Z');
+    expect(trackWindowFrozen('2026-03-28T22:59:59Z', dayAfterSpringForward, 'Europe/Stockholm')).toBe(true);
+    expect(trackWindowFrozen('2026-03-28T23:00:00Z', dayAfterSpringForward, 'Europe/Stockholm')).toBe(false);
   });
 });
 

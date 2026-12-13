@@ -29,35 +29,12 @@ export function daysFrom(start: Date, count: number): Date[] {
   return Array.from({ length: count }, (_, i) => addDays(start, i));
 }
 
-function weekStart(d: Date): Date {
-  const dow = (d.getDay() + 6) % 7;
-  return addDays(startOfDay(d), -dow);
-}
-
-/** @deprecated Use startOfWeek from '@danbro96/lupira-domain-core/temporal'. */
-export function startOfWeek(d: Date): Date {
-  return weekStart(d);
-}
-
 export function startOfMonth(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), 1);
 }
 
 export function addMonths(d: Date, n: number): Date {
   return new Date(d.getFullYear(), d.getMonth() + n, 1);
-}
-
-/** @deprecated Use monthMatrix from '@danbro96/lupira-domain-core/temporal'. */
-export function monthMatrix(d: Date): Date[][] {
-  const first = startOfMonth(d);
-  const gridStart = weekStart(first);
-  const weeks: Date[][] = [];
-  let cursor = gridStart;
-  do {
-    weeks.push(Array.from({ length: 7 }, (_, i) => addDays(cursor, i)));
-    cursor = addDays(cursor, 7);
-  } while (cursor.getMonth() === d.getMonth());
-  return weeks;
 }
 
 export function sameDay(a: Date, b: Date): boolean {
@@ -127,14 +104,3 @@ export function fmtWhen(startIso: string, isAllDay: boolean): string {
   if (isAllDay) return fmtDate(parseYmd(startIso.slice(0, 10)));
   return fmtDateTime(new Date(startIso));
 }
-
-/** @deprecated Use dayBounds from '@danbro96/lupira-domain-core/temporal'. Inclusive local day bounds ('yyyy-MM-dd') as the half-open ISO instants the APIs filter on. */
-export function dayStartIso(day: string): string {
-  return parseYmd(day).toISOString();
-}
-
-/** @deprecated Use dayBounds from '@danbro96/lupira-domain-core/temporal'. */
-export function dayEndIso(day: string): string {
-  return addDays(parseYmd(day), 1).toISOString();
-}
-
