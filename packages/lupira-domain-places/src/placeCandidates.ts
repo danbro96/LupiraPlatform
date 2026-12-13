@@ -6,6 +6,7 @@ import type { GeoPoint } from './geo.ts';
 import { hotspotStats } from './hotspots.ts';
 import { rankPlaces, type PlaceCandidate } from './placeRank.ts';
 import { addressTypeLabel, otherResidentsLine, residentsByPlace, residentsLine, withResidency, type ContactAddressRow } from '@danbro96/lupira-domain-contacts/residents';
+import { dayOf, instantOfDate } from '@danbro96/lupira-domain-core/temporal';
 import { matchesTerms, searchTerms } from '@danbro96/lupira-domain-core/textSearch';
 
 export const MIN_PLACE_QUERY = 2;
@@ -56,7 +57,8 @@ export function pickPlaces(input: PlacePickerInput): { places: PickerPlace[] } {
   const { now, places } = input;
   const q = input.query.trim();
   const typing = q.length >= MIN_PLACE_QUERY;
-  const residents = residentsByPlace(input.addresses, now);
+  const today = dayOf(instantOfDate(now));
+  const residents = residentsByPlace(input.addresses, today);
   const residentsOf = (placeId: string) => {
     const r = residents.get(placeId);
     return r ? [...r.active, ...r.other].map((x) => ({ contactId: x.contactId, status: x.status })) : undefined;
@@ -81,7 +83,7 @@ export function pickPlaces(input: PlacePickerInput): { places: PickerPlace[] } {
       const named = typing && matchesTerms(terms, r.displayName);
       const invited = !typing && attendees.has(r.contactId);
       if (!named && !invited) return [];
-      const status = withResidency(r, now).status;
+      const status = withResidency(r, today).status;
       if (invited && status !== 'active') return [];
       const place = places.get(r.placeId);
       return [{

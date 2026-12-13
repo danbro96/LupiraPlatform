@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Depends on `lupira-domain-contacts` ^0.3.0 and `lupira-domain-core` ^0.1.1; `pickPlaces` judges residencies on the day of `now` in the device's zone, as before.
+
 ## 0.3.0
 
 - `placeRank`: `PlaceRankContext` takes optional `historyWeight(candidate)`, scaling a place's hotspot and overall-usage terms in `affinity`; same-kind usage is unaffected. Omitted, scores are unchanged.
