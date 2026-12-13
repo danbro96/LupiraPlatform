@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- `mutator`: a success body cut short (the read fails, or a JSON response doesn't parse) is a transport failure, `ApiError(0)`, retried for reads, instead of resolving to `undefined` or the raw text.
+
 ## 0.3.1
 
 - `retryPolicy`: QUERY requests are replayed in-request like GET and HEAD.

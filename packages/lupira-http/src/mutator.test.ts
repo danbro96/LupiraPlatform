@@ -47,6 +47,16 @@ afterEach(() => {
 const json = (status: number, body: unknown = {}, headers?: Record<string, string>) => () =>
   new Response(JSON.stringify(body), { status, headers });
 const text = (status: number, body = '') => () => new Response(body, { status });
+const jsonTyped = (status: number, raw: string, contentType = 'application/json; charset=utf-8') => () =>
+  new Response(raw, { status, headers: { 'Content-Type': contentType } });
+const failingRead = (status: number) => () =>
+  ({
+    ok: status >= 200 && status < 300,
+    status,
+    statusText: '',
+    headers: new Headers({ 'Content-Type': 'application/json' }),
+    text: () => Promise.reject(new TypeError('connection reset')),
+  }) as unknown as Response;
 
 /** Runs a request while draining the retry-delay timers fake time creates. The synchronous no-op catch marks
  *  a rejection as handled before the timer drain, so expect(...).rejects doesn't race an unhandled-rejection. */
@@ -273,5 +283,47 @@ describe('createBearerMutator', () => {
     expect(await run(mutator()<undefined>('/api/items/x', { method: 'DELETE' }))).toBeUndefined();
     expect(await run(mutator()<string>('/api/ping'))).toBe('pong');
     expect(await run(mutator()<{ id: string }>('/api/items', { method: 'POST', body: '{}' }))).toEqual({ id: 'x' });
+  });
+
+  it('parses a JSON-typed body, +json types included', async () => {
+    stubPort();
+    responses.push(jsonTyped(200, '{"a":1}'), jsonTyped(200, '{"type":"Point"}', 'application/geo+json'));
+    expect(await run(mutator()('/api/a'))).toEqual({ a: 1 });
+    expect(await run(mutator()('/api/b'))).toEqual({ type: 'Point' });
+  });
+
+  it.each(['', '{"a":'])('retries a read whose JSON body arrived cut short (%j), then succeeds', async (cut) => {
+    stubPort();
+    responses.push(jsonTyped(200, cut), jsonTyped(200, '{"a":1}'));
+    expect(await run(mutator()('/api/a'))).toEqual({ a: 1 });
+    expect(calls).toHaveLength(2);
+  });
+
+  it('fails a write whose JSON body arrived cut short as a transport failure, without a retry', async () => {
+    stubPort();
+    responses.push(jsonTyped(200, ''));
+    await expect(run(mutator()('/api/items', { method: 'POST', body: '{}' }))).rejects.toMatchObject({
+      status: 0,
+      message: NETWORK_ERROR,
+    });
+    expect(calls).toHaveLength(1);
+  });
+
+  it('treats a success body whose read fails as a transport failure', async () => {
+    stubPort();
+    responses.push(failingRead(200), failingRead(200), failingRead(200));
+    await expect(run(mutator()('/api/a'))).rejects.toMatchObject({ status: 0 });
+    expect(calls).toHaveLength(3);
+  });
+
+  it('keeps an error status when its body read fails, and still re-auths a 401', async () => {
+    const refresh = session('tok-1', 'tok-2');
+    stubPort({ refresh });
+    responses.push(failingRead(404));
+    await expect(run(mutator()('/api/a'))).rejects.toMatchObject({ status: 404, message: 'HTTP 404' });
+
+    responses.push(failingRead(401), jsonTyped(200, '{"ok":true}'));
+    expect(await run(mutator()('/api/b'))).toEqual({ ok: true });
+    expect(forcedRefreshes(refresh)).toBe(1);
   });
 });
