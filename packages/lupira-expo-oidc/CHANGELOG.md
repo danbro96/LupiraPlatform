@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- `authStore`: `deriveFromTokens(tokens | null)` option returns `extend` state read from the session's tokens (`null` without a session); applied on `load()`, on sign-in, on every refresh and on sign-out.
+- `authStore` persists the id token as `<prefix>.idToken` (cleared on sign-out); a refresh that issues none keeps the last one, a sign-in as another account never does.
+
 ## 0.4.3
 
 - `clearSession` resolves when a SecureStore delete is refused (expo-secure-store 58 rejects it): the session is cleared in memory, sign-out listeners fire, and the failure is logged as `auth:persist-error`. A backend switch or refresh-driven sign-out no longer aborts on it.

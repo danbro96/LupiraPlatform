@@ -35,7 +35,7 @@ const moveTo = (state: string) => {
 
 import { authPort } from '@danbro96/lupira-http/authPort';
 import { createAuthStore, type AuthStoreOptions } from './authStore.ts';
-import { RefreshError, type TokenSet } from './oidc.ts';
+import { RefreshError, decodeJwt, type TokenSet } from './oidc.ts';
 
 const refreshTokens = vi.fn<(rt: string) => Promise<TokenSet>>();
 const jwt = (claims: Record<string, unknown>) => `h.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.s`;
@@ -569,6 +569,67 @@ describe('extend', () => {
 
     useAuth.getState().adopt('p-1');
     expect(useAuth.getState().principalId).toBe('p-1');
+  });
+});
+
+describe('deriveFromTokens', () => {
+  const idTokenFor = (...groups: string[]) => jwt({ groups });
+  const derived = () =>
+    make<{ isAdmin: boolean }>({
+      extend: () => ({ isAdmin: false }),
+      deriveFromTokens: (t) => ({ isAdmin: t?.idToken ? (decodeJwt(t.idToken).groups as string[]).includes('admins') : false }),
+    });
+
+  it('applies the claims of a sign-in and persists the id token until sign-out', async () => {
+    const useAuth = derived();
+    await useAuth.getState().setSession({ accessToken: tokenFor('a@test'), idToken: idTokenFor('admins'), refreshToken: 'rt-1' });
+    expect(useAuth.getState().isAdmin).toBe(true);
+    expect(store.get('lupira.test.idToken')).toBe(idTokenFor('admins'));
+
+    await useAuth.getState().clearSession();
+    expect(useAuth.getState().isAdmin).toBe(false);
+    expect(store.has('lupira.test.idToken')).toBe(false);
+  });
+
+  it("never derives another account's claims from the previous id token", async () => {
+    const useAuth = derived();
+    await useAuth.getState().setSession({ accessToken: tokenFor('a@test'), idToken: idTokenFor('admins'), refreshToken: 'rt-1' });
+
+    await useAuth.getState().setSession({ accessToken: tokenFor('b@test'), refreshToken: 'rt-2' });
+    expect(useAuth.getState().isAdmin).toBe(false);
+    expect(store.has('lupira.test.idToken')).toBe(false);
+  });
+
+  it('re-derives on refresh, keeping the last id token when the refresh issues none', async () => {
+    const useAuth = derived();
+    await useAuth.getState().setSession({ accessToken: tokenFor('a@test'), idToken: idTokenFor('users'), refreshToken: 'rt-1', expiresIn: 10 });
+    expect(useAuth.getState().isAdmin).toBe(false);
+
+    refreshTokens.mockResolvedValueOnce({ accessToken: tokenFor('a@test'), idToken: idTokenFor('admins'), refreshToken: 'rt-2', expiresIn: 10 });
+    await useAuth.getState().refreshIfNeeded({ force: true });
+    expect(useAuth.getState().isAdmin).toBe(true);
+
+    refreshTokens.mockResolvedValueOnce({ accessToken: tokenFor('a@test'), refreshToken: 'rt-3', expiresIn: 3600 });
+    await useAuth.getState().refreshIfNeeded({ force: true });
+    expect(useAuth.getState().isAdmin).toBe(true);
+    expect(store.get('lupira.test.idToken')).toBe(idTokenFor('admins'));
+  });
+
+  it('re-derives from the stored tokens on a cold load', async () => {
+    await derived().getState().setSession({ accessToken: tokenFor('a@test'), idToken: idTokenFor('admins'), refreshToken: 'rt-1', expiresIn: 3600 });
+
+    const useAuth = derived();
+    await useAuth.getState().load();
+    expect(useAuth.getState()).toMatchObject({ loaded: true, isAdmin: true });
+    expect(refreshTokens).not.toHaveBeenCalled();
+  });
+
+  it('derives from no tokens on a load without a session', async () => {
+    const deriveFromTokens = vi.fn((t: TokenSet | null) => ({ isAdmin: t !== null }));
+    const useAuth = make<{ isAdmin: boolean }>({ extend: () => ({ isAdmin: true }), deriveFromTokens });
+    await useAuth.getState().load();
+    expect(deriveFromTokens).toHaveBeenCalledWith(null);
+    expect(useAuth.getState().isAdmin).toBe(false);
   });
 });
 

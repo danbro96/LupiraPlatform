@@ -45,7 +45,7 @@ export interface AuthActions {
 export type AuthStore = AuthState & AuthActions;
 
 export interface AuthStoreOptions<X extends object> {
-  /** SecureStore key prefix: `<prefix>.token|refreshToken|expiresAt|userSub|userName|lastSub|apiUrl|authMode`. */
+  /** SecureStore key prefix: `<prefix>.token|refreshToken|expiresAt|idToken|userSub|userName|lastSub|apiUrl|authMode`. */
   keyPrefix: string;
   /** Overrides for installs that already hold these values under other keys. */
   storageKeys?: { apiUrl?: string; authMode?: string };
@@ -60,6 +60,8 @@ export interface AuthStoreOptions<X extends object> {
   onDefinitiveFailure?(e: RefreshError): void;
   /** Awaited inside `load()` before `loaded` flips; hydrates `extend` state. */
   onLoad?(): Promise<void>;
+  /** `extend` state read from the session's tokens, `null` without a session; applied on load, sign-in, refresh and sign-out. */
+  deriveFromTokens?(tokens: TokenSet | null): Partial<X>;
   extend?(set: StoreApi<AuthStore & X>['setState'], get: () => AuthStore & X): X;
 }
 
@@ -100,6 +102,7 @@ export function createAuthStore<X extends object = object>(options: AuthStoreOpt
   const keys = {
     apiUrl: options.storageKeys?.apiUrl ?? `${keyPrefix}.apiUrl`,
     authMode: options.storageKeys?.authMode ?? `${keyPrefix}.authMode`,
+    idToken: `${keyPrefix}.idToken`,
     userSub: `${keyPrefix}.userSub`,
     userName: `${keyPrefix}.userName`,
     lastSub: `${keyPrefix}.lastSub`,
@@ -115,22 +118,28 @@ export function createAuthStore<X extends object = object>(options: AuthStoreOpt
   let lastSub: string | null = null;
   // Storage lags memory after a rotation, so a second hydration could restore a rotated-out refresh token.
   let loading: Promise<void> | null = null;
+  let idToken: string | undefined;
 
   const useAuth = create<AuthStore & X>()((set, get, api) => {
     const setAuth = set as (partial: Partial<AuthState>) => void;
+    const applySession = set as (partial: Partial<AuthState> & Partial<X>) => void;
+    const derive = (t: TokenSet | null): Partial<X> => options.deriveFromTokens?.(t) ?? {};
     const hydrate = async () => {
-      const [apiUrl, authMode, userSub, userName, storedLastSub, session] = await Promise.all([
+      const [apiUrl, authMode, userSub, userName, storedLastSub, storedIdToken, session] = await Promise.all([
         SecureStore.getItemAsync(keys.apiUrl),
         SecureStore.getItemAsync(keys.authMode),
         SecureStore.getItemAsync(keys.userSub),
         SecureStore.getItemAsync(keys.userName),
         SecureStore.getItemAsync(keys.lastSub),
+        SecureStore.getItemAsync(keys.idToken),
         sessionStore.load(),
         options.onLoad?.(),
       ]);
       // An install signed in before lastSub existed adopts its account instead of announcing a change.
       lastSub = storedLastSub ?? userSub;
-      setAuth({
+      idToken = storedIdToken || undefined;
+      applySession({
+        ...derive(session.token ? { accessToken: session.token, idToken } : null),
         apiUrl: apiUrl || defaultApiUrl,
         // 'none' is the pre-rename value of 'dev'.
         authMode: authMode === 'none' ? 'dev' : ((authMode as AuthMode | null) ?? defaultAuthMode),
@@ -180,11 +189,13 @@ export function createAuthStore<X extends object = object>(options: AuthStoreOpt
         }
         const expiresAt = Date.now() + (t.expiresIn ?? 3600) * 1000;
         const refreshToken = t.refreshToken ?? get().refreshToken;
+        idToken = t.idToken ?? (accountChanged ? undefined : idToken);
         // In-memory first: a rotated refresh token must survive a persistence failure or the session is stranded.
-        setAuth({ token: t.accessToken, refreshToken, expiresAt, user });
+        applySession({ ...derive({ ...t, idToken }), token: t.accessToken, refreshToken, expiresAt, user });
         try {
           await Promise.all([
             sessionStore.save({ token: t.accessToken, refreshToken, expiresAt }),
+            put(keys.idToken, idToken),
             put(keys.userSub, user?.sub),
             put(keys.userName, user?.name),
             accountChanged ? SecureStore.setItemAsync(keys.lastSub, user.sub) : undefined,
@@ -197,9 +208,15 @@ export function createAuthStore<X extends object = object>(options: AuthStoreOpt
 
       async clearSession(opts) {
         await options.beforeSignOut?.(opts?.reason);
-        setAuth({ token: null, refreshToken: null, expiresAt: 0, user: null });
+        applySession({ ...derive(null), token: null, refreshToken: null, expiresAt: 0, user: null });
+        idToken = undefined;
         try {
-          await Promise.all([sessionStore.clear(), SecureStore.deleteItemAsync(keys.userSub), SecureStore.deleteItemAsync(keys.userName)]);
+          await Promise.all([
+            sessionStore.clear(),
+            SecureStore.deleteItemAsync(keys.idToken),
+            SecureStore.deleteItemAsync(keys.userSub),
+            SecureStore.deleteItemAsync(keys.userName),
+          ]);
         } catch (e) {
           log('auth:persist-error', message(e));
         }
