@@ -179,6 +179,25 @@ public sealed class DocumentTests
         Assert.Equal(["null", "string"], WidgetProperty(document, "retiredAt")["type"]!.AsArray().Select(t => (string?) t));
     }
 
+    [Theory]
+    [InlineData("array", "\"string\"")]
+    [InlineData("readOnlyList", "\"string\"")]
+    [InlineData("mutableList", "\"string\"")]
+    [InlineData("concreteList", "\"string\"")]
+    [InlineData("sequence", "\"string\"")]
+    [InlineData("arrayOfNullable", "[\"null\",\"string\"]")]
+    [InlineData("listOfNullable", "[\"null\",\"string\"]")]
+    public async Task DateTimeOffsetAsString_restores_items_of_instant_collections(string property, string itemType)
+    {
+        await using var off = await TestApp.StartAsync(opaqueDateTimeOffset: true);
+        await using var on = await TestApp.StartAsync(o => o.DateTimeOffsetAsString = true, opaqueDateTimeOffset: true);
+
+        Assert.Null(HistoryProperty(await Parse(off), property)["items"]);
+        var items = HistoryProperty(await Parse(on), property)["items"]!;
+        Assert.Equal(itemType, items["type"]!.ToJsonString());
+        Assert.Equal("date-time", (string?) items["format"]);
+    }
+
     private static async Task<JsonNode> Parse(Microsoft.AspNetCore.Builder.WebApplication app) =>
         JsonNode.Parse(await app.DocumentAsync())!;
 
@@ -193,6 +212,9 @@ public sealed class DocumentTests
 
     private static List<string?> EnumMembers(JsonNode document) =>
         [.. document["components"]!["schemas"]!["WidgetSort"]!["enum"]!.AsArray().Select(m => m?.ToString())];
+
+    private static JsonNode HistoryProperty(JsonNode document, string name) =>
+        document["components"]!["schemas"]!["WidgetHistoryDto"]!["properties"]![name]!;
 
     private static JsonNode WidgetProperty(JsonNode document, string name) =>
         document["components"]!["schemas"]!["WidgetDto"]!["properties"]![name]!;

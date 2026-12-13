@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Version>0.2.0</Version>
+    <Version>0.3.0</Version>
     <Description>OpenAPI document conventions for Lupira APIs: security scheme, ProblemDetails error responses, schema fixes, Scalar UI.</Description>
   </PropertyGroup>
 

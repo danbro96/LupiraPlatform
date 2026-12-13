@@ -26,7 +26,7 @@ public sealed class LupiraOpenApiOptions
     public bool DropNullEnumMembers { get; set; }
 
     /// <summary>A custom DateTimeOffset converter hides the CLR type from schema inference, which would
-    /// otherwise emit <c>format: date-time</c> with no <c>type</c> at all.</summary>
+    /// otherwise emit <c>format: date-time</c> with no <c>type</c> at all, and no <c>items</c> on instant collections.</summary>
     public bool DateTimeOffsetAsString { get; set; }
 
     /// <summary>Run before the built-in operation transformer, in order.</summary>

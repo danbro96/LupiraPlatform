@@ -5,7 +5,7 @@ OpenAPI document conventions for Lupira APIs and the Scalar UI.
 - Security scheme (`Bearer`, `ApiKey` header or `Cookie`) and a security requirement on secured operations.
 - `ProblemDetails` component; problem+json on 401 (secured), 500 (always) and every bodyless 4xx/5xx.
 - Targets .NET 11 (`Microsoft.AspNetCore.OpenApi` 11, `Microsoft.OpenApi` 3).
-- Opt-in schema fix: `DateTimeOffset` forced to `string`/`date-time`.
+- Opt-in schema fix: `DateTimeOffset`, and the items of `DateTimeOffset` collections, forced to `string`/`date-time`.
 - Optional `Idempotency-Key` header on operations carrying a marker.
 
 ```csharp

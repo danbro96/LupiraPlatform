@@ -48,6 +48,8 @@ internal static class TestApp
     {
         app.MapGet("/widgets/{id:guid}", Results<Ok<WidgetDto>, NotFound> (Guid id) => TypedResults.NotFound())
             .RequireAuthorization();
+        app.MapGet("/widgets/{id:guid}/history", Results<Ok<WidgetHistoryDto>, NotFound> (Guid id) => TypedResults.NotFound())
+            .RequireAuthorization();
         app.MapGet("/widgets", Ok<WidgetDto[]> (WidgetSort? sort) => TypedResults.Ok(Array.Empty<WidgetDto>()))
             .RequireAuthorization();
         app.MapPost("/widgets", Created<WidgetDto> (WidgetDto widget) => TypedResults.Created("/widgets", widget))
