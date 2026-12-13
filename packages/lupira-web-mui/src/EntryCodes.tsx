@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
@@ -99,7 +99,7 @@ function EntryCodeDialog({ initial, onSave, onRemove, onClose }: {
   }
 
   const valid = label.trim() !== '' && code.trim() !== '';
-  const submit = (e: FormEvent) => {
+  const submit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!valid) return;
     onSave({ id: existingId, label: label.trim(), code: code.trim(), note: note.trim() || null });

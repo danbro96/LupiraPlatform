@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- `EntryCodes`: the form handler is typed with React's `SubmitEvent`; no behaviour change.
+
 ## 0.3.0
 
 - `EntryCodes`: a place's door codes over `EntryCode[]`, masked until clicked; a shown code copies and, with `editable`, opens one add/edit form (label, code, note) that also removes behind a confirm. `onSave` gets an `EntryCodeDraft` whose `id` is null for a new code.
