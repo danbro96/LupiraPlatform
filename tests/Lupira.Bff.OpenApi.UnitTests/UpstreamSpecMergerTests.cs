@@ -199,7 +199,7 @@ public class UpstreamSpecMergerTests
         Cluster = cluster,
         Document = JsonNode.Parse($$"""
             {
-              "openapi": "3.1.1",
+              "openapi": "3.2.0",
               "info": { "title": "{{cluster}}", "version": "v1" },
               "paths": {
                 "/sync/items": {
