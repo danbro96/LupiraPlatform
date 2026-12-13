@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- `sse`: `readSse(body, signal?)` yields the frames (`event`, `data`, `id?`) of a `text/event-stream` body as they arrive; it cancels the body when the signal aborts or the consumer stops.
+
 ## 0.3.2
 
 - `mutator`: a success body cut short (the read fails, or a JSON response doesn't parse) is a transport failure, `ApiError(0)`, retried for reads, instead of resolving to `undefined` or the raw text.

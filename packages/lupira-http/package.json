@@ -1,7 +1,7 @@
 {
   "name": "@danbro96/lupira-http",
-  "version": "0.3.2",
-  "description": "Fetch-only HTTP plumbing for the Lupira clients: ApiError, transport seam, retry policy, AuthPort, bearer mutator.",
+  "version": "0.3.3",
+  "description": "Fetch-only HTTP plumbing for the Lupira clients: ApiError, transport seam, retry policy, AuthPort, bearer mutator, SSE reader.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
