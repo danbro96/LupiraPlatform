@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as Sentry from '@sentry/react-native';
-import { detach, logDebug, redact, useDebugLog } from './log.ts';
+import { detach, logDebug, redact, reportOnce, useDebugLog } from './log.ts';
 
 vi.mock('@sentry/react-native', () => ({ addBreadcrumb: vi.fn(), captureException: vi.fn() }));
 
@@ -47,6 +47,26 @@ describe('logDebug', () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     logDebug('sync', 'ok');
     expect(log).toHaveBeenCalledWith('[debug]', 'sync', 'ok');
+  });
+});
+
+describe('reportOnce', () => {
+  it('captures the first occurrence tagged with the area and logs every one', () => {
+    const error = new Error('quota');
+    reportOnce(error, 'notifications');
+    reportOnce(new Error('quota'), 'notifications');
+    expect(Sentry.captureException).toHaveBeenCalledTimes(1);
+    expect(Sentry.captureException).toHaveBeenCalledWith(error, { tags: { area: 'notifications' } });
+    expect(useDebugLog.getState().entries).toEqual([
+      expect.objectContaining({ stage: 'notifications', detail: 'failed: Error: quota' }),
+      expect.objectContaining({ stage: 'notifications', detail: 'failed: Error: quota' }),
+    ]);
+  });
+
+  it('captures the same error again under another area', () => {
+    reportOnce(new Error('offline'), 'bridge');
+    reportOnce(new Error('offline'), 'auth');
+    expect(Sentry.captureException).toHaveBeenCalledTimes(2);
   });
 });
 

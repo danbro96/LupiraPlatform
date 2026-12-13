@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+- `log`: `reportOnce(error, area)` logs a failure and reports it to Sentry once per session per area + error, tagged `area: <area>`; `detach` goes through it.
+- `sentryUser`: `setSentryUser(sub)` sets a pseudonymous Sentry user (SHA-256 of `sub`); null clears it.
+- Peer `expo-crypto` >=57.0.3.
+- Accepts `@danbro96/lupira-expo-paper` ^0.10.0.
+
 ## 0.3.2
 - Accepts `@danbro96/lupira-expo-paper` ^0.9.0.
 

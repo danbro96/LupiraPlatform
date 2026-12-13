@@ -52,18 +52,20 @@ export function logDebug(stage: string, detail?: string): void {
 // Background work re-runs on every foreground and reconnect; a persistent fault reports once per session.
 const reported = new Set<string>();
 
+export function reportOnce(error: unknown, area: string): void {
+  logDebug(area, `failed: ${String(error)}`);
+  const key = `${area}\n${String(error)}`;
+  if (reported.has(key)) return;
+  reported.add(key);
+  try {
+    Sentry.captureException(error, { tags: { area } });
+  } catch {
+    // Sentry not initialised yet.
+  }
+}
+
 export function detach(work: Promise<unknown>, stage: string): void {
-  work.catch((e: unknown) => {
-    logDebug(stage, `failed: ${String(e)}`);
-    const key = `${stage}\n${String(e)}`;
-    if (reported.has(key)) return;
-    reported.add(key);
-    try {
-      Sentry.captureException(e, { tags: { area: stage } });
-    } catch {
-      // Sentry not initialised yet.
-    }
-  });
+  work.catch((e: unknown) => reportOnce(e, stage));
 }
 
 export function clearDebugLog(): void {

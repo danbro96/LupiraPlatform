@@ -9,6 +9,7 @@ export default pure({
     '@react-navigation/native',
     '@sentry/react-native',
     'expo-constants',
+    'expo-crypto',
     'expo-updates',
     'react',
     'react-native',
