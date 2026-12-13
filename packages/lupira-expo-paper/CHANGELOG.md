@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.0
+- `SyncStatusView`: optional `opDetails(op)` picks what a parked change's Details shows (e.g. with secrets masked); the op itself by default.
+
 ## 0.9.0
 - `EntryCodes`: a place's door codes over `EntryCode[]`, masked until tapped, hold copies; with `editable`, tapping a shown code edits it in a `Sheet` that also adds codes, and Remove asks through `useConfirm`. `onSave` gets an `EntryCodeDraft` whose `id` is null for a new code.
 - `ICONS`/`configureIcons`: `entryCode` added.

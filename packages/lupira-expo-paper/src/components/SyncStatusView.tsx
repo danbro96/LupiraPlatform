@@ -11,6 +11,8 @@ import { useConfirm } from './ConfirmDialog.tsx';
 
 type WarningPalette = Palette & { warning?: string };
 
+const wholeOp = (op: ParkedChangeOp): unknown => op;
+
 export interface SyncStatusViewProps<Op extends ParkedChangeOp = ParkedChangeOp> {
   status: SyncViewStatus;
   parked: readonly ParkedChange<Op>[];
@@ -22,12 +24,14 @@ export interface SyncStatusViewProps<Op extends ParkedChangeOp = ParkedChangeOp>
   online?: boolean;
   /** Names each aggregate's docs in the progress line ("events"); the aggregate name is the fallback. */
   progressLabels?: Record<string, string>;
+  /** What Details shows for an op (e.g. with secrets masked); the op itself by default. */
+  opDetails?: (op: Op) => unknown;
 }
 
 /** The body of an app's sync screen: connection and last sync, a running sync's progress, changes the server
  *  did not accept (retry / discard / details) and the queued count. The app owns the screen and the data. */
 export function SyncStatusView<Op extends ParkedChangeOp>({
-  status, parked, opLabel, onSync, onRetry, onDiscard, onRetryAll, online = true, progressLabels = {},
+  status, parked, opLabel, onSync, onRetry, onDiscard, onRetryAll, online = true, progressLabels = {}, opDetails = wholeOp,
 }: SyncStatusViewProps<Op>) {
   const c = useColors<WarningPalette>();
   const { phase, progress, pending, lastError } = status;
@@ -61,7 +65,14 @@ export function SyncStatusView<Op extends ParkedChangeOp>({
         </View>
       ) : null}
       {parked.map(row => (
-        <ParkedCard key={row.op.commandId} row={row} label={opLabel(row.op)} onRetry={onRetry} onDiscard={onDiscard} />
+        <ParkedCard
+          key={row.op.commandId}
+          row={row}
+          label={opLabel(row.op)}
+          opDetails={opDetails}
+          onRetry={onRetry}
+          onDiscard={onDiscard}
+        />
       ))}
 
       {pending > 0 ? <List.Subheader style={styles.subheader}>Waiting to sync</List.Subheader> : null}
@@ -70,9 +81,10 @@ export function SyncStatusView<Op extends ParkedChangeOp>({
   );
 }
 
-function ParkedCard({ row, label, onRetry, onDiscard }: {
-  row: ParkedChange;
+function ParkedCard<Op extends ParkedChangeOp>({ row, label, opDetails, onRetry, onDiscard }: {
+  row: ParkedChange<Op>;
   label: string;
+  opDetails: (op: Op) => unknown;
   onRetry: (commandId: string) => void;
   onDiscard: (commandId: string) => void;
 }) {
@@ -105,7 +117,7 @@ function ParkedCard({ row, label, onRetry, onDiscard }: {
             <Text style={[styles.small, { color: c.danger }]} numberOfLines={expanded ? undefined : 2}>{row.lastError}</Text>
           ) : null}
         </Pressable>
-        {expanded ? <Text style={[styles.payload, { backgroundColor: c.bg }]}>{JSON.stringify(row.op, null, 2)}</Text> : null}
+        {expanded ? <Text style={[styles.payload, { backgroundColor: c.bg }]}>{JSON.stringify(opDetails(row.op), null, 2)}</Text> : null}
       </Card.Content>
       <Card.Actions>
         <Button title="Retry" onPress={() => onRetry(row.op.commandId)} />
