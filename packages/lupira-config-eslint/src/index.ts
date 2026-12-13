@@ -194,7 +194,7 @@ export function mobile({ ignores = [], generated = 'src/data/api/generated', dom
   const dataUp = [
     platform('@danbro96/lupira-http'),
     platform('@danbro96/lupira-expo-feedback'),
-    platform('@danbro96/lupira-expo-diagnostics', 'log'),
+    platform('@danbro96/lupira-expo-diagnostics', ['log', 'sentryUser']),
     platform('@danbro96/lupira-expo-oidc', ['oidc', 'tokenSession']),
     platform('@danbro96/lupira-expo-sqlite', ['types', 'expoDb', 'migrate']),
   ];

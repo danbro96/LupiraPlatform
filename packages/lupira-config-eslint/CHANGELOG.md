@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- `mobile()` allows `@danbro96/lupira-expo-diagnostics/sentryUser` from `data` up, beside `log`.
+
 ## 0.5.0
 
 - Every preset warns on `@typescript-eslint/no-deprecated`.
