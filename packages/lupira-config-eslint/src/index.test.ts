@@ -79,6 +79,30 @@ describe('mobile()', () => {
     expect(result[path]!.length).toBeGreaterThan(0);
   });
 
+  it('rejects the Paper controls the kit replaces, in production code and tests', async () => {
+    const files = {
+      'src/ui/a.tsx': "import { Button } from 'react-native-paper';\n",
+      'src/ui/b.tsx': "import { Appbar, SegmentedButtons, Snackbar } from 'react-native-paper';\n",
+      'src/ui/c.test.tsx': "import { Button as PaperButton } from 'react-native-paper';\n",
+      'src/ui/d.tsx': "import { List, Text, TextInput } from 'react-native-paper';\n",
+    };
+    const result = await lint(mobile(), files);
+    expect(result['src/ui/a.tsx']).toEqual(['no-restricted-imports']);
+    expect(result['src/ui/b.tsx']).toEqual(['no-restricted-imports', 'no-restricted-imports', 'no-restricted-imports']);
+    expect(result['src/ui/c.test.tsx']).toEqual(['no-restricted-imports']);
+    expect(result['src/ui/d.tsx']).toEqual([]);
+  });
+
+  it('drops the kit rule with uiKit: false, keeping the node test double out of production code', async () => {
+    const files = {
+      'src/ui/a.tsx': "import { Button } from 'react-native-paper';\n",
+      'src/data/a.ts': "import '@danbro96/lupira-expo-sqlite/node';\n",
+    };
+    const result = await lint(mobile({ uiKit: false }), files);
+    expect(result['src/ui/a.tsx']).toEqual([]);
+    expect(result['src/data/a.ts']).toContain('no-restricted-imports');
+  });
+
   it('lets domain import the generated types only on request', async () => {
     const files = { ...stack, 'src/domain/a.ts': "import '../data/api/generated/leaf';\n" };
     expect((await lint(mobile({ domainImportsGenerated: true }), files))['src/domain/a.ts']).toEqual([]);
@@ -134,5 +158,20 @@ describe('web()', () => {
   ])('rejects: %s', async (_name, path, source) => {
     const result = await lint(web({ domain: true }), { ...files, [path]: `${source}\n` });
     expect(result[path]!.length).toBeGreaterThan(0);
+  });
+
+  it('takes icons only from the web kit, with app additions in src/ui/icons.ts', async () => {
+    const icons = {
+      'src/ui/a.tsx': "import CloseIcon from '@mui/icons-material/Close';\nexport { CloseIcon };\n",
+      'src/ui/b.tsx': "import { Close } from '@mui/icons-material';\nexport { Close };\n",
+      'src/ui/icons.ts': "export { default as TodayIcon } from '@mui/icons-material/TodayOutlined';\n",
+      'src/ui/c.tsx': "import { CloseIcon } from '@danbro96/lupira-web-mui/icons';\nexport { CloseIcon };\n",
+    };
+    const result = await lint(web(), icons);
+    expect(result['src/ui/a.tsx']).toEqual(['no-restricted-imports']);
+    expect(result['src/ui/b.tsx']).toEqual(['no-restricted-imports']);
+    expect(result['src/ui/icons.ts']).toEqual([]);
+    expect(result['src/ui/c.tsx']).toEqual([]);
+    expect((await lint(web({ uiKit: false }), icons))['src/ui/a.tsx']).toEqual([]);
   });
 });

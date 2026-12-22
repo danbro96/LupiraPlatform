@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- **Breaking**: `web()` rejects `@mui/icons-material` outside `src/ui/icons.ts`; icons come from `@danbro96/lupira-web-mui/icons`.
+- **Breaking**: `mobile()` rejects `Appbar`, `Button`, `SegmentedButtons` and `Snackbar` from `react-native-paper`, tests included; the `@danbro96/lupira-expo-paper` kit replaces them.
+- `uiKit` option on `web()` and `mobile()` (default `true`); `false` drops both rules for an app outside the estate UI.
+
 ## 0.5.1
 
 - `mobile()` allows `@danbro96/lupira-expo-diagnostics/sentryUser` from `data` up, beside `log`.

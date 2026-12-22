@@ -51,6 +51,20 @@ const TYPED_RULES: Linter.RulesRecord = {
   '@typescript-eslint/no-deprecated': 'warn',
 };
 
+const WEB_ICON_IMPORTS = {
+  group: ['@mui/icons-material', '@mui/icons-material/*'],
+  message: 'Import icons from @danbro96/lupira-web-mui/icons; a glyph it lacks goes in src/ui/icons.ts.',
+};
+
+const SQLITE_NODE = { name: '@danbro96/lupira-expo-sqlite/node', message: 'node:sqlite is for tests; Metro cannot bundle it.' };
+
+// TextInput stays importable: TextField's `left`/`right` adornments are Paper's TextInput.Icon / .Affix.
+const PAPER_KIT = {
+  name: 'react-native-paper',
+  importNames: ['Appbar', 'Button', 'SegmentedButtons', 'Snackbar'],
+  message: 'Use @danbro96/lupira-expo-paper (Button, SegmentedPicker, ToastHost); React Navigation owns the header.',
+};
+
 export interface TypedOptions {
   /** Absolute root for the type-aware rules' tsconfig lookup; pass `import.meta.dirname`. Defaults to the cwd. */
   tsconfigRootDir?: string;
@@ -110,6 +124,8 @@ export function pure({ element = 'package', allowModules = [], react = false, ts
 export interface AppOptions extends TypedOptions {
   /** Generated clients and other non-authored paths, on top of build output and config files. */
   ignores?: string[];
+  /** Requires the estate UI kits (`lupira-web-mui` icons, `lupira-expo-paper` controls). Default true. */
+  uiKit?: boolean;
 }
 
 export interface WebOptions extends AppOptions {
@@ -121,7 +137,7 @@ export interface WebOptions extends AppOptions {
  * The online-only web client: downward-only (domain →) data → state → ui, with `config` a leaf any layer may
  * import. Platform packages sit at the layer their name declares.
  */
-export function web({ ignores = [], domain = false, tsconfigRootDir = process.cwd() }: WebOptions = {}): Linter.Config[] {
+export function web({ ignores = [], domain = false, uiKit = true, tsconfigRootDir = process.cwd() }: WebOptions = {}): Linter.Config[] {
   const below = domain ? ['domain'] : [];
   const policies: Policy[] = [
     ...(domain ? [{ from: { element: { type: 'domain' } }, allow: to('domain') }] : []),
@@ -157,8 +173,10 @@ export function web({ ignores = [], domain = false, tsconfigRootDir = process.cw
         'boundaries/dependencies': ['error', { default: 'disallow', policies, checkAllOrigins: true }],
         ...hookRules(true),
         ...TYPED_RULES,
+        ...(uiKit ? { 'no-restricted-imports': ['error', { patterns: [WEB_ICON_IMPORTS] }] } : {}),
       },
     },
+    ...(uiKit ? [{ files: ['src/ui/icons.ts'], rules: { 'no-restricted-imports': 'off' } } satisfies Linter.Config] : []),
   ];
 }
 
@@ -186,7 +204,8 @@ const STACK = ['data', 'sync', 'state', 'ui'];
  * The offline-first Expo app: downward-only domain → data → sync → state → ui, with `config` a leaf. Platform
  * packages sit at the layer their name declares; `expo-sqlite/node` is for tests only.
  */
-export function mobile({ ignores = [], generated = 'src/data/api/generated', domainImportsGenerated = false, layers = [], tsconfigRootDir = process.cwd() }: MobileOptions = {}): Linter.Config[] {
+export function mobile({ ignores = [], generated = 'src/data/api/generated', domainImportsGenerated = false, layers = [], uiKit = true, tsconfigRootDir = process.cwd() }: MobileOptions = {}): Linter.Config[] {
+  const kitPaths = uiKit ? [PAPER_KIT] : [];
   const extra = layers.map((l) => l.name);
   const importedBy = (layer: string) => layers.filter((l) => l.importedBy.includes(layer)).map((l) => l.name);
   const stack = (layer: string, imports: string[]) =>
@@ -242,7 +261,7 @@ export function mobile({ ignores = [], generated = 'src/data/api/generated', dom
         'boundaries/dependencies': ['error', { default: 'disallow', policies: policies(), checkAllOrigins: true }],
         ...hookRules(true),
         ...TYPED_RULES,
-        'no-restricted-imports': ['error', { paths: [{ name: '@danbro96/lupira-expo-sqlite/node', message: 'node:sqlite is for tests; Metro cannot bundle it.' }] }],
+        'no-restricted-imports': ['error', { paths: [SQLITE_NODE, ...kitPaths] }],
       },
     },
     {
@@ -253,7 +272,7 @@ export function mobile({ ignores = [], generated = 'src/data/api/generated', dom
           policies: policies({ allow: [platform('@danbro96/lupira-expo-sqlite', 'node')] } as unknown as Policy),
           checkAllOrigins: true,
         }],
-        'no-restricted-imports': 'off',
+        'no-restricted-imports': uiKit ? ['error', { paths: kitPaths }] : 'off',
       },
     },
   ];
