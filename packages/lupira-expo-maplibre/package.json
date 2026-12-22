@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-expo-maplibre",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MapLibre React Native wiring for the Lupira Expo apps: the API bearer on native map requests.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "peerDependencies": {
     "@maplibre/maplibre-react-native": "^11.3.6"

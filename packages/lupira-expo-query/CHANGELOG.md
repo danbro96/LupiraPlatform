@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.1.4
 
 - `invalidateOnChange` passes the type-aware promise lint; no behaviour change.

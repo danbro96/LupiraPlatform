@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.4.1
 - Peer `@danbro96/lupira-expo-paper` accepts 0.11.
 

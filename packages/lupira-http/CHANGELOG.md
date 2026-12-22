@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.3.3
 
 - `sse`: `readSse(body, signal?)` yields the frames (`event`, `data`, `id?`) of a `text/event-stream` body as they arrive; it cancels the body when the signal aborts or the consumer stops.

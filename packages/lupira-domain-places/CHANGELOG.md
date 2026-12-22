@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.3.2
 
 - `trackWindowFrozen(toIso, now?, zone?)` runs on Temporal and takes an optional `zone` (default: the device's zone).

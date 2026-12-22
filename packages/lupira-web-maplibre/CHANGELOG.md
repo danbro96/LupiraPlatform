@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.3.2
 
 - Depends on `lupira-domain-places` ^0.3.0.

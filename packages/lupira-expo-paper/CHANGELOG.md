@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.1
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.11.0
 - `Button`: `icon` (a MaterialIcons glyph), `compact`, and the `destructiveText` variant (a danger-tinted text button).
 - `PickerButton`: the value button behind date and time fields, muted until set, with an optional clear affordance.

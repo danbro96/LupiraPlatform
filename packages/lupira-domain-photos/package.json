@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-domain-photos",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Pure Lupira photo rules: capture windows and the photo-event link.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "dependencies": {
     "@danbro96/lupira-domain-core": "^0.2.0"

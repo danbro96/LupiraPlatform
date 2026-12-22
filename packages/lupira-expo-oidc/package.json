@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-expo-oidc",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "OIDC for the Lupira Expo apps: auth store, discovery, code exchange, refresh, JWT claims, secure token storage, crypto polyfill.",
   "license": "MIT",
   "type": "module",
@@ -17,7 +17,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "peerDependencies": {
     "@danbro96/lupira-http": "^0.3.0",

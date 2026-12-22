@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-web-session",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "BFF cookie-session plumbing for the Lupira SPAs: session user, sign-in/out, route gate, cookie transport.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "peerDependencies": {
     "@danbro96/lupira-http": "^0.2.1 || ^0.3.0",

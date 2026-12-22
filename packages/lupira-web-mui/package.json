@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-web-mui",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "MUI kit shared by the Lupira SPAs: theme factory, icon vocabulary, snackbar, centered message.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "dependencies": {
     "@danbro96/lupira-tokens-core": "^0.2.0 || ^0.3.0"

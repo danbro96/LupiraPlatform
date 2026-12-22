@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.4.1
 
 - `applySchema(db, sql)`: runs DDL in one `BEGIN IMMEDIATE` … `COMMIT` on the main connection, rolling back on failure, so reads on that connection always see the new schema.

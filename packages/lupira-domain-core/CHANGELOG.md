@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.2.0
 
 - `time`: `startOfWeek`, `monthMatrix`, `dayStartIso` and `dayEndIso` are removed; use `temporal`.

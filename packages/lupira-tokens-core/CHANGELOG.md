@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.3.1
 
 - `icons`: doc comment names `@danbro96/lupira-web-mui/icons` as the web resolver.

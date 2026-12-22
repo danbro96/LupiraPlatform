@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-web-maplibre",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "maplibre-gl setup for the Lupira SPAs: worker + pmtiles wiring, basemap style loading, MiniMap, MapPinDialog.",
   "license": "MIT",
   "type": "module",
@@ -21,7 +21,7 @@
     "bin"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "dependencies": {
     "@danbro96/lupira-domain-maps": "^0.2.0",

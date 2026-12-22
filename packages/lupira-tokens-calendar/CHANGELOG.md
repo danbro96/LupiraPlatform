@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.2.0
 
 - `CalendarKindName` and `KIND_COLORS` gain `Holidays`.

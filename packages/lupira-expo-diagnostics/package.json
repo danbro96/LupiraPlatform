@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-expo-diagnostics",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Debug log, developer screen, build info and OTA auto-update for Lupira Expo apps.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "dependencies": {
     "@danbro96/lupira-tokens-core": "^0.2.0 || ^0.3.0"

@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-domain-events",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pure Lupira calendar-item rules shared by web and mobile.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "repository": {
     "type": "git",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.2.1
 
 - Depends on `@danbro96/lupira-domain-core` ^0.2.0.

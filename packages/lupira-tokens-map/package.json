@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-tokens-map",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Platform-neutral Lupira map palette.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "repository": {
     "type": "git",

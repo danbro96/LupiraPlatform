@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.3.0
 - `calItemUrl(itemId, occurrence?)` opens one occurrence of a recurring item: web `?item={id}&occ={key}`, app `lupiracalendar://item/{id}?occ={key}`.
 

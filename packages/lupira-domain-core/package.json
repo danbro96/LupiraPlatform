@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-domain-core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Pure Lupira domain basics: local-time math on Temporal and Date, wording, text search.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "repository": {
     "type": "git",

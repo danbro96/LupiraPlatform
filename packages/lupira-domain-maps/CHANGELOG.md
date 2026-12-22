@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.2.0
 
 - `placeGlyph`: `placeGlyph`, `PLACE_GLYPHS`, `PlaceGlyph` — the glyph concept a place category is drawn with.

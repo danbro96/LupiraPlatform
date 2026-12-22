@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-sync-engine",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Generic offline kernel for the Lupira mobile apps: docs, outbox, cursors and meta over the Db port, driven by per-aggregate modules.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "dependencies": {
     "@danbro96/lupira-sync-core": "^0.2.0"

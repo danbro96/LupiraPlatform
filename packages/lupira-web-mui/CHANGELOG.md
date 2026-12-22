@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.4.0
 
 - `icons`: `HeadingIcon` (`ExploreOutlined`), `LocateIcon` (`MyLocationOutlined`), `LocateFixedIcon` (`GpsFixedOutlined`).

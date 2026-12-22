@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-config-ts",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shared tsconfig bases and vitest config for Lupira TypeScript packages and apps.",
   "license": "MIT",
   "type": "module",
@@ -19,10 +19,10 @@
     "tsconfig.library.json"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "peerDependencies": {
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vitest": "^5.0.1"
   },
   "peerDependenciesMeta": {

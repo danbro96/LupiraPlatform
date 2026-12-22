@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.3.1
 
 - A drain that fails outside a single replay reports once, however many callers share it: a `sync` that joins a failing drain started by `enqueue`, `discard`, `retry` or the backoff timer no longer reports it a second time, and skips the pull as before.

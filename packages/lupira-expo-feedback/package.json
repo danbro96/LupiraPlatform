@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-expo-feedback",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Toast store, haptics and copy-to-clipboard feedback for Lupira Expo apps.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "peerDependencies": {
     "expo-clipboard": ">=57.0.2",

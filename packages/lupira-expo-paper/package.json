@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-expo-paper",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "description": "react-native-paper UI kit shared by the Lupira Expo apps.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "dependencies": {
     "@danbro96/lupira-tokens-core": "^0.3.0"

@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-config-orval",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "orval presets for the Lupira generated API clients: query and fetch flavours, split query keys, resource-level mutation invalidation.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "peerDependencies": {
     "orval": "^8.52.0"

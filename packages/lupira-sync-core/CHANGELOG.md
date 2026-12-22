@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Built with TypeScript 7.1; lints with Oxlint.
+
 ## 0.2.0
 
 - `replayError`: `ReplayDecision` gains `detail` (the error message, except on 401 or the bare `HTTP <status>` fallback) and `traceId`, set by `classifyReplayError` for HTTP failures.

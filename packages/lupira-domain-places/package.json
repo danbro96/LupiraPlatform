@@ -1,6 +1,6 @@
 {
   "name": "@danbro96/lupira-domain-places",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Pure Lupira place rules: geo math, place lookup, ranking and picking, pinning, hotspot wording.",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "dependencies": {
     "@danbro96/lupira-domain-contacts": "^0.3.1",

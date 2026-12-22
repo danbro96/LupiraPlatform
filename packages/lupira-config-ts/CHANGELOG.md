@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Peers `typescript ^7.1.2`.
+
 ## 0.2.0
 
 - `tsconfig.base.json`: `lib` adds `ESNext.Temporal`, so the global `Temporal` types resolve (the runtime comes from the app's polyfill).
