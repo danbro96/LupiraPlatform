@@ -1,8 +1,8 @@
 /**
  * Concept names, not glyphs — this package stays dependency-free, so it cannot hold components.
- * Each surface resolves these through its own `ui/icons.ts`: web to `@mui/icons-material`,
- * mobile to `MaterialIcons`. Typing a resolver as `Record<IconName, …>` makes a name added here
- * fail its build until it is mapped.
+ * Each surface resolves these: web to `@danbro96/lupira-web-mui/icons` components, mobile to
+ * `MaterialIcons` names in its `ui/icons.ts`. Typing a resolver as `Record<IconName, …>` makes a
+ * name added here fail its build until it is mapped.
  */
 export const ICON_NAMES = [
   'account',

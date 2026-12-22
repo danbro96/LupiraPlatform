@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- `icons`: doc comment names `@danbro96/lupira-web-mui/icons` as the web resolver.
+
 ## 0.3.0
 
 - `color`: `BannerPalette`, `lightBanner`, `darkBanner` (the connection/sync status strip: `bannerOffline`, `bannerUnreachable`, `bannerSyncing`, `onStatus`).
