@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- `icons`: `HeadingIcon` (`ExploreOutlined`), `LocateIcon` (`MyLocationOutlined`), `LocateFixedIcon` (`GpsFixedOutlined`).
+
 ## 0.3.1
 
 - `EntryCodes`: the form handler is typed with React's `SubmitEvent`; no behaviour change.

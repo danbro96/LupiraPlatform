@@ -49,6 +49,7 @@ export { default as GovernmentIcon } from '@mui/icons-material/AccountBalanceOut
 export { default as GroceryIcon } from '@mui/icons-material/LocalGroceryStoreOutlined';
 export { default as GroupIcon } from '@mui/icons-material/GroupOutlined';
 export { default as GymIcon } from '@mui/icons-material/FitnessCenterOutlined';
+export { default as HeadingIcon } from '@mui/icons-material/ExploreOutlined';
 export { default as HomeIcon } from '@mui/icons-material/HomeOutlined';
 export { default as HospitalIcon } from '@mui/icons-material/LocalHospitalOutlined';
 export { default as HotelIcon } from '@mui/icons-material/HotelOutlined';
@@ -57,6 +58,8 @@ export { default as LandmarkIcon } from '@mui/icons-material/MuseumOutlined';
 export { default as LayersIcon } from '@mui/icons-material/LayersOutlined';
 export { default as LinkIcon } from '@mui/icons-material/LinkOutlined';
 export { default as ListIcon } from '@mui/icons-material/ViewListOutlined';
+export { default as LocateFixedIcon } from '@mui/icons-material/GpsFixedOutlined';
+export { default as LocateIcon } from '@mui/icons-material/MyLocationOutlined';
 export { default as LocationOffIcon } from '@mui/icons-material/LocationOffOutlined';
 export { default as LockIcon } from '@mui/icons-material/LockOutlined';
 export { default as LuggageIcon } from '@mui/icons-material/LuggageOutlined';
