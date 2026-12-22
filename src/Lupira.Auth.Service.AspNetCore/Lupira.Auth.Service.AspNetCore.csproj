@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Version>0.2.0</Version>
+    <Version>0.3.0</Version>
     <Description>Internal-hop service authentication for Lupira APIs: the Development X-Dev-Service scheme, the ServiceJwt client-credentials bearer and the Service policy.</Description>
   </PropertyGroup>
 

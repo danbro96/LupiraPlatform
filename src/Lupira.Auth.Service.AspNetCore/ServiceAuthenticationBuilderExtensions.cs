@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.IdentityModel.Tokens;
@@ -27,6 +28,16 @@ public static class ServiceAuthenticationBuilderExtensions
                     ValidateLifetime = true,
                     RequireExpirationTime = true,
                     RequireSignedTokens = true,
+                };
+                o.Events = new JwtBearerEvents
+                {
+                    OnTokenValidated = ctx =>
+                    {
+                        var azp = ctx.Principal?.FindFirst("azp")?.Value;
+                        if (azp is null || !options.AllowedClients.Contains(azp, StringComparer.Ordinal))
+                            ctx.Fail($"Client '{azp}' is not in {ServiceAuthOptions.SectionName}:AllowedClients.");
+                        return Task.CompletedTask;
+                    },
                 };
             });
         }

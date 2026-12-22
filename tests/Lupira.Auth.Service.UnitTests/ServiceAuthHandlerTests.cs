@@ -11,6 +11,13 @@ namespace Lupira.Auth.Service.UnitTests;
 
 public sealed class ServiceAuthHandlerTests
 {
+    private static readonly ServiceAuthOptions Configured = new()
+    {
+        Authority = "https://auth.example",
+        Audience = "svc",
+        AllowedClients = ["lupira-cal-dispatcher-svc"],
+    };
+
     private static async Task<WebApplication> StartAsync(string environment, ServiceAuthOptions? options = null)
     {
         options ??= new ServiceAuthOptions();
@@ -66,9 +73,11 @@ public sealed class ServiceAuthHandlerTests
     public async Task The_bearer_scheme_is_registered_only_when_configured()
     {
         await using var bare = await StartAsync(Environments.Development);
-        await using var configured = await StartAsync(Environments.Development, new ServiceAuthOptions { Authority = "https://auth.example", Audience = "svc" });
+        await using var noAllowlist = await StartAsync(Environments.Development, new ServiceAuthOptions { Authority = "https://auth.example", Audience = "svc" });
+        await using var configured = await StartAsync(Environments.Development, Configured);
 
         Assert.Null(await bare.Services.GetRequiredService<IAuthenticationSchemeProvider>().GetSchemeAsync(ServiceAuthOptions.JwtSchemeName));
+        Assert.Null(await noAllowlist.Services.GetRequiredService<IAuthenticationSchemeProvider>().GetSchemeAsync(ServiceAuthOptions.JwtSchemeName));
         Assert.NotNull(await configured.Services.GetRequiredService<IAuthenticationSchemeProvider>().GetSchemeAsync(ServiceAuthOptions.JwtSchemeName));
     }
 
@@ -78,6 +87,6 @@ public sealed class ServiceAuthHandlerTests
         Assert.Equal([ServiceAuthHandler.SchemeName], new ServiceAuthOptions().AuthenticationSchemes);
         Assert.Equal(
             [ServiceAuthHandler.SchemeName, ServiceAuthOptions.JwtSchemeName],
-            new ServiceAuthOptions { Authority = "https://auth.example", Audience = "svc" }.AuthenticationSchemes);
+            Configured.AuthenticationSchemes);
     }
 }

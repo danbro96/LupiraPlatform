@@ -3,7 +3,7 @@ namespace Lupira.Auth.Service.AspNetCore;
 /// <summary>
 /// Binds <c>Auth:Service</c> — the production internal-hop auth (Authentik client-credentials). When
 /// configured, a "ServiceJwt" bearer validates service tokens for the <c>Service</c> policy
-/// alongside the Development header. Distinct from the app-facing <c>Auth:Oidc</c> audience.
+/// alongside the Development header.
 /// </summary>
 public sealed class ServiceAuthOptions
 {
@@ -15,8 +15,11 @@ public sealed class ServiceAuthOptions
     /// <summary>The audience Authentik stamps on client-credentials tokens minted for the internal hops.</summary>
     public string? Audience { get; set; }
 
+    /// <summary>The service clients (<c>azp</c>) the bearer admits; member tokens can carry the same audience.</summary>
+    public string[] AllowedClients { get; set; } = [];
+
     public bool IsConfigured =>
-        !string.IsNullOrWhiteSpace(Authority) && !string.IsNullOrWhiteSpace(Audience);
+        !string.IsNullOrWhiteSpace(Authority) && !string.IsNullOrWhiteSpace(Audience) && AllowedClients.Length > 0;
 
     /// <summary>The schemes the <c>Service</c> policy accepts: the dev header, plus the bearer when configured.</summary>
     public string[] AuthenticationSchemes =>
