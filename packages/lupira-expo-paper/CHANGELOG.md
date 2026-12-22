@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0
+- `Button`: `icon` (a MaterialIcons glyph), `compact`, and the `destructiveText` variant (a danger-tinted text button).
+- `PickerButton`: the value button behind date and time fields, muted until set, with an optional clear affordance.
+- `ICONS`/`configureIcons`: `close` added.
+
 ## 0.10.0
 - `SyncStatusView`: optional `opDetails(op)` picks what a parked change's Details shows (e.g. with secrets masked); the op itself by default.
 

@@ -7,6 +7,7 @@ export interface KitIcons {
   alert: MaterialGlyph;
   check: MaterialGlyph;
   chevronRight: MaterialGlyph;
+  close: MaterialGlyph;
   cloudOff: MaterialGlyph;
   entryCode: MaterialGlyph;
   more: MaterialGlyph;
@@ -20,6 +21,7 @@ export const ICONS: KitIcons = {
   alert: 'error-outline',
   check: 'check',
   chevronRight: 'chevron-right',
+  close: 'close',
   cloudOff: 'cloud-off',
   entryCode: 'password',
   more: 'more-vert',
