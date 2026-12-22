@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0
+- `/depz` writes its own wire JSON (camelCase, enum names), independent of the host's HTTP JSON options.
+
 ## 0.2.0
 - Targets .NET 11 only.
 

@@ -13,10 +13,11 @@ public sealed class DepzEndpointTests
 {
     private const string Key = "probe-secret";
 
-    private static async Task<WebApplication> StartAsync(string probeKey, Action<WebApplication>? map = null)
+    private static async Task<WebApplication> StartAsync(string probeKey, Action<WebApplication>? map = null, JsonNamingPolicy? hostNaming = null)
     {
         var builder = WebApplication.CreateSlimBuilder();
         builder.WebHost.UseTestServer();
+        if (hostNaming is not null) builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.PropertyNamingPolicy = hostNaming);
         builder.Services.AddLupiraDepz(o =>
         {
             o.ProbeKey = probeKey;
@@ -87,5 +88,16 @@ public sealed class DepzEndpointTests
         await using var app = await StartAsync(Key, a => a.MapGet("/api/dependencies", () => "host").WithName("GetDependencies").AllowAnonymous());
 
         Assert.Equal(HttpStatusCode.OK, (await Client(app, Key).GetAsync("/depz")).StatusCode);
+    }
+
+    [Fact]
+    public async Task The_report_keeps_its_wire_shape_under_a_snake_case_host()
+    {
+        await using var app = await StartAsync(Key, hostNaming: JsonNamingPolicy.SnakeCaseLower);
+
+        var report = await (await Client(app, Key).GetAsync("/depz")).Content.ReadFromJsonAsync<JsonElement>();
+
+        Assert.True(report.TryGetProperty("lastPolledUtc", out _));
+        Assert.False(report.TryGetProperty("last_polled_utc", out _));
     }
 }

@@ -23,6 +23,7 @@
     <Project Path="src/Lupira.Hosting.OpenApi/Lupira.Hosting.OpenApi.csproj" />
     <Project Path="src/Lupira.Hosting.Observability/Lupira.Hosting.Observability.csproj" />
     <Project Path="src/Lupira.Hosting.Problems/Lupira.Hosting.Problems.csproj" />
+    <Project Path="src/Lupira.Hosting.RateLimiting/Lupira.Hosting.RateLimiting.csproj" />
     <Project Path="src/Lupira.Identity.Marten/Lupira.Identity.Marten.csproj" />
     <Project Path="src/Lupira.Identity.Marten.AspNetCore/Lupira.Identity.Marten.AspNetCore.csproj" />
     <Project Path="src/Lupira.Marten.Idempotency/Lupira.Marten.Idempotency.csproj" />
@@ -33,6 +34,7 @@
     <Project Path="src/Lupira.Results/Lupira.Results.csproj" />
     <Project Path="src/Lupira.Sync/Lupira.Sync.csproj" />
     <Project Path="src/Lupira.Sync.Marten/Lupira.Sync.Marten.csproj" />
+    <Project Path="src/Lupira.Testing.Auth/Lupira.Testing.Auth.csproj" />
     <Project Path="src/Lupira.Testing.Mcp/Lupira.Testing.Mcp.csproj" />
     <Project Path="src/Lupira.Testing.Postgres/Lupira.Testing.Postgres.csproj" />
   </Folder>
@@ -57,6 +59,7 @@
     <Project Path="tests/Lupira.Hosting.OpenApi.UnitTests/Lupira.Hosting.OpenApi.UnitTests.csproj" />
     <Project Path="tests/Lupira.Hosting.Observability.UnitTests/Lupira.Hosting.Observability.UnitTests.csproj" />
     <Project Path="tests/Lupira.Hosting.Problems.UnitTests/Lupira.Hosting.Problems.UnitTests.csproj" />
+    <Project Path="tests/Lupira.Hosting.RateLimiting.UnitTests/Lupira.Hosting.RateLimiting.UnitTests.csproj" />
     <Project Path="tests/Lupira.Identity.Marten.UnitTests/Lupira.Identity.Marten.UnitTests.csproj" />
     <Project Path="tests/Lupira.Marten.Idempotency.UnitTests/Lupira.Marten.Idempotency.UnitTests.csproj" />
     <Project Path="tests/Lupira.Mcp.UnitTests/Lupira.Mcp.UnitTests.csproj" />
@@ -64,6 +67,7 @@
     <Project Path="tests/Lupira.Postgres.Partitions.UnitTests/Lupira.Postgres.Partitions.UnitTests.csproj" />
     <Project Path="tests/Lupira.Sync.Marten.UnitTests/Lupira.Sync.Marten.UnitTests.csproj" />
     <Project Path="tests/Lupira.Sync.UnitTests/Lupira.Sync.UnitTests.csproj" />
+    <Project Path="tests/Lupira.Testing.Auth.UnitTests/Lupira.Testing.Auth.UnitTests.csproj" />
     <Project Path="tests/Lupira.Testing.Mcp.UnitTests/Lupira.Testing.Mcp.UnitTests.csproj" />
     <Project Path="tests/Lupira.Testing.Postgres.UnitTests/Lupira.Testing.Postgres.UnitTests.csproj" />
   </Folder>
